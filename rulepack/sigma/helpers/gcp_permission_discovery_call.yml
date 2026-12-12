@@ -1,0 +1,24 @@
+title: GCP Programmatic IAM Permission Discovery Call
+id: 4187d5a5-caeb-4387-aef8-9d61e94f63ec
+name: gcp_permission_discovery_call
+status: test
+description: A programmatic (not browser console) call that reads IAM policies, permissions or roles. Needs Data Access (ADMIN_READ) logs; testIamPermissions is never logged. Building block for BEHAV-005; not an alert on its own.
+author: Rohith Reddy Maddali
+date: 2026-12-12
+logsource:
+  product: gcp
+  service: gcp.audit
+detection:
+  selection:
+    gcp.audit.method_name|endswith:
+      - 'GetIamPolicy'
+      - 'TestIamPermissions'
+      - 'QueryGrantableRoles'
+      - 'QueryTestablePermissions'
+      - 'QueryAuditableServices'
+      - 'ListRoles'
+      - 'GetRole'
+  filter_console:
+    gcp.audit.user_agent|contains: 'Mozilla'
+  condition: selection and not filter_console
+level: informational

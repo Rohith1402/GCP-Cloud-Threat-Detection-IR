@@ -1,0 +1,11 @@
+// CORR-002 GCP Service-Account Key Created Then IAM Policy Changed | level: critical | correlation: temporal_ordered, 60m | built from rulepack/correlations/corr_002_key_then_iam_change.yml
+let First = GCPAuditLogs
+| where MethodName endswith "CreateServiceAccountKey"
+| project PrincipalEmail, FirstTime = TimeGenerated;
+let Second = GCPAuditLogs
+| where MethodName endswith "SetIamPolicy"
+| project PrincipalEmail, SecondTime = TimeGenerated;
+First
+| join kind=inner Second on PrincipalEmail
+| where SecondTime between (FirstTime .. FirstTime + 60m)
+| summarize SecondTime = min(SecondTime) by PrincipalEmail, FirstTime

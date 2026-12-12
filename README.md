@@ -17,10 +17,10 @@ A free, end-to-end Google Cloud threat detection and SOC project built in Python
 - **Incident response:** lifecycle with persistence, analyst approval, simulation-only actions.
 - **AI-assisted triage:** a local LLM (Ollama) writes clearly labelled, advisory triage notes for active P1/P2 alerts from sanitised, identity-free input, with prompt-injection defences and an output leak check.
 - **Attack emulation (purple team):** 6 real attack techniques run with Stratus Red Team in the lab project and scored against the detections. After tuning, 5 of 5 loggable attacks are identified by a specific rule (baseline: 1 of 5), with a mean time to detect of about 38 seconds. One technique is proven invisible to GCP audit logs.
-- **Detection rule pack:** the 7 audit-log rules as Sigma rules, converted to Splunk SPL and Microsoft Sentinel KQL with the official pySigma backends. Tests prove they catch the same events as the Python rules; CI fails if a query is out of date. See [rulepack/](rulepack/README.md).
+- **Detection rule pack:** 7 single-event rules and 8 correlation rules (sequences, bursts, enumeration) in Sigma, converted to Splunk SPL and Microsoft Sentinel KQL. Tests prove they fire on the same events and sequences as the Python rules; CI fails if a query is out of date. See [rulepack/](rulepack/README.md).
 - **Real vs simulated:** every alert is labelled REAL, EMULATED, SIMULATED, SYNTHETIC or MIXED from its own evidence.
 - **Privacy:** the public site never shows emails, project IDs, resource names or raw logs; a leak check blocks publication otherwise.
-- **Tested:** 375 tests, including an end-to-end test that runs a simulated attack through every pipeline stage. GitHub Actions runs them on every push, together with a leak check of the published website data (synthetic test data only, no credentials).
+- **Tested:** 381 tests, including an end-to-end test that runs a simulated attack through every pipeline stage. GitHub Actions runs them on every push, together with a leak check of the published website data (synthetic test data only, no credentials).
 - **Free:** runs on free tiers with GCP billing disabled.
 
 ## Screenshots
@@ -121,7 +121,7 @@ python3 -m http.server 8000 --directory website  # preview the public site
 | 4 | Behaviour detection, MITRE enrichment and coverage matrix, risk prioritisation, alert tuning and detection quality, website integration, end-to-end testing |
 | 5 | AI-assisted triage with a local LLM: advisory, sanitised, injection-resistant, validated |
 | 5.1 | Discovery detection on real Data Access logs (BEHAV-004, BEHAV-005), MITRE coverage 7 → 8 tactics |
-| 6 | GitHub Actions CI; purple-team attack emulation with Stratus Red Team, IAM policy-change and audit-config detections (GCP-IAM-007, GCP-IAM-008, GCP-LOG-001), EMULATED labelling and a public scorecard; Sigma / SPL / KQL rule pack with parity tests; NIST SP 800-61 incident reports for each emulated attack |
+| 6 | GitHub Actions CI; purple-team attack emulation with Stratus Red Team, IAM policy-change and audit-config detections (GCP-IAM-007, GCP-IAM-008, GCP-LOG-001), EMULATED labelling and a public scorecard; Sigma / SPL / KQL rule pack (single-event and correlation rules) with parity tests; NIST SP 800-61 incident reports for each emulated attack |
 
 ## Design principles
 

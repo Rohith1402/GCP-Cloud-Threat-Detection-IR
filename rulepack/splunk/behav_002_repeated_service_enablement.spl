@@ -1,0 +1,6 @@
+``` BEHAV-002 GCP Repeated Service Enablement | level: medium | correlation: event_count, 15m | built from rulepack/correlations/behav_002_repeated_service_enablement.yml ```
+index=gcp sourcetype="google:gcp:pubsub:message" data.protoPayload.methodName="*serviceusage*" data.protoPayload.methodName="*enableservice*"
+| eval principal='data.protoPayload.authenticationInfo.principalEmail'
+| sort 0 _time
+| streamstats time_window=15m count as event_count by principal
+| where event_count >= 3

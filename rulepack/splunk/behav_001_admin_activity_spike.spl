@@ -1,0 +1,6 @@
+``` BEHAV-001 GCP Administrative Activity Spike | level: high | correlation: event_count, 10m | built from rulepack/correlations/behav_001_admin_activity_spike.yml ```
+index=gcp sourcetype="google:gcp:pubsub:message" data.protoPayload.methodName IN ("*setiampolicy*", "*createserviceaccount*", "*deleteserviceaccount*", "*setserviceaccount*")
+| eval principal='data.protoPayload.authenticationInfo.principalEmail'
+| sort 0 _time
+| streamstats time_window=10m count as event_count by principal
+| where event_count >= 5

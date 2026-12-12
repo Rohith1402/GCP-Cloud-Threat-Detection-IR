@@ -1,0 +1,21 @@
+title: GCP Programmatic Service-Account Discovery Call
+id: 71caf689-3055-4ecc-8b68-99ea7b145931
+name: gcp_account_discovery_call
+status: test
+description: A programmatic (not browser console) call that lists or reads service accounts or their keys. Needs Data Access (ADMIN_READ) logs. Building block for BEHAV-004; not an alert on its own.
+author: Rohith Reddy Maddali
+date: 2026-12-12
+logsource:
+  product: gcp
+  service: gcp.audit
+detection:
+  selection:
+    gcp.audit.method_name|endswith:
+      - '.ListServiceAccounts'
+      - '.GetServiceAccount'
+      - '.ListServiceAccountKeys'
+      - '.GetServiceAccountKey'
+  filter_console:
+    gcp.audit.user_agent|contains: 'Mozilla'
+  condition: selection and not filter_console
+level: informational

@@ -1,0 +1,18 @@
+title: GCP Sensitive Administrative Action
+id: 23d9f97a-040b-4867-844b-a6692ac49f4a
+name: gcp_sensitive_admin_action
+status: test
+description: Service-account creation, key creation or an IAM policy change. Building block for CORR-003; not an alert on its own.
+author: Rohith Reddy Maddali
+date: 2026-12-12
+logsource:
+  product: gcp
+  service: gcp.audit
+detection:
+  selection:
+    gcp.audit.method_name|endswith:
+      - 'CreateServiceAccount'
+      - 'CreateServiceAccountKey'
+      - 'SetIamPolicy'
+  condition: selection
+level: informational

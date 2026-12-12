@@ -1,0 +1,21 @@
+title: GCP Cloud Account Enumeration
+id: b4e1a54d-8711-47c3-a531-8ac0d7e50541
+status: test
+description: >-
+  Programmatic service-account and key discovery by one principal using at least three different methods within 10 minutes (BEHAV-004). The Python rule also requires at least six calls; Sigma correlations take one condition, so this rule is broader.
+author: Rohith Reddy Maddali
+date: 2026-12-12
+tags:
+  - attack.discovery
+  - attack.t1087.004
+correlation:
+  type: value_count
+  rules:
+    - gcp_account_discovery_call
+  group-by:
+    - gcp.audit.principal_email
+  timespan: 10m
+  condition:
+    gte: 3
+    field: gcp.audit.method_name
+level: medium

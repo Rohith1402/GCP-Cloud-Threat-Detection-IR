@@ -1,0 +1,17 @@
+title: GCP Repeated Service Enablement
+id: 2ea28c0d-b012-40a1-b107-852cee59b3b5
+status: test
+description: >-
+  At least three Google Cloud APIs enabled by the same principal within 15 minutes (BEHAV-002). Usually project set-up; no clean ATT&CK match, so it is not mapped.
+author: Rohith Reddy Maddali
+date: 2026-12-12
+correlation:
+  type: event_count
+  rules:
+    - gcp_service_enabled
+  group-by:
+    - gcp.audit.principal_email
+  timespan: 15m
+  condition:
+    gte: 3
+level: medium

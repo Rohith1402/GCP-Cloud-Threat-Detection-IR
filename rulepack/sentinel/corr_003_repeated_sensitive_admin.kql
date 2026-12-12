@@ -1,0 +1,9 @@
+// CORR-003 GCP Repeated Sensitive Administrative Activity | level: high | correlation: event_count, 15m | built from rulepack/correlations/corr_003_repeated_sensitive_admin.yml
+let Events = GCPAuditLogs
+| where MethodName endswith "CreateServiceAccount" or MethodName endswith "CreateServiceAccountKey" or MethodName endswith "SetIamPolicy"
+| project TimeGenerated, PrincipalEmail;
+Events
+| join kind=inner (Events | project PrincipalEmail, LaterTime = TimeGenerated) on PrincipalEmail
+| where LaterTime between (TimeGenerated .. TimeGenerated + 15m)
+| summarize EventCount = count() by PrincipalEmail, WindowStart = TimeGenerated
+| where EventCount >= 3

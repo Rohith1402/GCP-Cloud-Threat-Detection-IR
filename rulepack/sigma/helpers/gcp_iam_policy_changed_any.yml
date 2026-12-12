@@ -1,0 +1,15 @@
+title: GCP IAM Policy Change (any entry)
+id: e7237e62-9980-4600-afc0-83e9b3fe14f0
+name: gcp_iam_policy_changed_any
+status: test
+description: Any SetIamPolicy entry, including the v3 duplicate. Building block for CORR-002; not an alert on its own.
+author: Rohith Reddy Maddali
+date: 2026-12-12
+logsource:
+  product: gcp
+  service: gcp.audit
+detection:
+  selection:
+    gcp.audit.method_name|endswith: 'SetIamPolicy'
+  condition: selection
+level: informational

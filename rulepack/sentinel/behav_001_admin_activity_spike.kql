@@ -1,0 +1,9 @@
+// BEHAV-001 GCP Administrative Activity Spike | level: high | correlation: event_count, 10m | built from rulepack/correlations/behav_001_admin_activity_spike.yml
+let Events = GCPAuditLogs
+| where MethodName contains "setiampolicy" or MethodName contains "createserviceaccount" or MethodName contains "deleteserviceaccount" or MethodName contains "setserviceaccount"
+| project TimeGenerated, PrincipalEmail;
+Events
+| join kind=inner (Events | project PrincipalEmail, LaterTime = TimeGenerated) on PrincipalEmail
+| where LaterTime between (TimeGenerated .. TimeGenerated + 10m)
+| summarize EventCount = count() by PrincipalEmail, WindowStart = TimeGenerated
+| where EventCount >= 5

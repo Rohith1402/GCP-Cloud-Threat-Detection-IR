@@ -1,0 +1,21 @@
+title: GCP Repeated Sensitive Administrative Activity
+id: 41c1c21f-93ad-49ed-9523-c61e863161f4
+status: test
+description: >-
+  The same principal performed at least three sensitive administrative actions (service-account creation, key creation, IAM policy change) within 15 minutes (CORR-003).
+author: Rohith Reddy Maddali
+date: 2026-12-12
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1098
+correlation:
+  type: event_count
+  rules:
+    - gcp_sensitive_admin_action
+  group-by:
+    - gcp.audit.principal_email
+  timespan: 15m
+  condition:
+    gte: 3
+level: high

@@ -1,0 +1,10 @@
+// BEHAV-004 GCP Cloud Account Enumeration | level: medium | correlation: value_count, 10m | built from rulepack/correlations/behav_004_cloud_account_enumeration.yml
+let Events = GCPAuditLogs
+| extend UserAgent = tostring(RequestMetadata.callerSuppliedUserAgent)
+| where (MethodName endswith ".ListServiceAccounts" or MethodName endswith ".GetServiceAccount" or MethodName endswith ".ListServiceAccountKeys" or MethodName endswith ".GetServiceAccountKey") and (not(UserAgent contains "Mozilla"))
+| project TimeGenerated, PrincipalEmail, Value = MethodName;
+Events
+| join kind=inner (Events | project PrincipalEmail, LaterTime = TimeGenerated, LaterValue = Value) on PrincipalEmail
+| where LaterTime between (TimeGenerated .. TimeGenerated + 10m)
+| summarize DistinctValues = dcount(LaterValue), EventCount = count() by PrincipalEmail, WindowStart = TimeGenerated
+| where DistinctValues >= 3

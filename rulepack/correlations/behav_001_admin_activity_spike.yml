@@ -1,0 +1,21 @@
+title: GCP Administrative Activity Spike
+id: 898564e5-a05d-4f09-8e82-d587df05a723
+status: test
+description: >-
+  At least five security-sensitive IAM operations by the same principal within 10 minutes (BEHAV-001).
+author: Rohith Reddy Maddali
+date: 2026-12-12
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1098
+correlation:
+  type: event_count
+  rules:
+    - gcp_sensitive_iam_operation
+  group-by:
+    - gcp.audit.principal_email
+  timespan: 10m
+  condition:
+    gte: 5
+level: high

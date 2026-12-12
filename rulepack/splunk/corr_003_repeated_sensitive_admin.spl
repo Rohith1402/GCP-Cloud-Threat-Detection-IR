@@ -1,0 +1,6 @@
+``` CORR-003 GCP Repeated Sensitive Administrative Activity | level: high | correlation: event_count, 15m | built from rulepack/correlations/corr_003_repeated_sensitive_admin.yml ```
+index=gcp sourcetype="google:gcp:pubsub:message" data.protoPayload.methodName IN ("*CreateServiceAccount", "*CreateServiceAccountKey", "*SetIamPolicy")
+| eval principal='data.protoPayload.authenticationInfo.principalEmail'
+| sort 0 _time
+| streamstats time_window=15m count as event_count by principal
+| where event_count >= 3

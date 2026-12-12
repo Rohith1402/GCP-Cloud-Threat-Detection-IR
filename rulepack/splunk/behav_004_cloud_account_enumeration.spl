@@ -1,0 +1,6 @@
+``` BEHAV-004 GCP Cloud Account Enumeration | level: medium | correlation: value_count, 10m | built from rulepack/correlations/behav_004_cloud_account_enumeration.yml ```
+index=gcp sourcetype="google:gcp:pubsub:message" data.protoPayload.methodName IN ("*.ListServiceAccounts", "*.GetServiceAccount", "*.ListServiceAccountKeys", "*.GetServiceAccountKey") NOT data.protoPayload.requestMetadata.callerSuppliedUserAgent="*Mozilla*"
+| eval principal='data.protoPayload.authenticationInfo.principalEmail', value='data.protoPayload.methodName'
+| sort 0 _time
+| streamstats time_window=10m dc(value) as distinct_values count as event_count by principal
+| where distinct_values >= 3

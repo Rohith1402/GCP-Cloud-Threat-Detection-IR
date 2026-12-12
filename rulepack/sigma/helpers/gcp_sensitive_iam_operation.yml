@@ -1,0 +1,19 @@
+title: GCP Sensitive IAM Operation
+id: 4f9e984e-b29a-4ccb-b47d-a5efa3cd2cba
+name: gcp_sensitive_iam_operation
+status: test
+description: Creating, deleting or changing service accounts, keys or IAM policies. Building block for BEHAV-001; not an alert on its own.
+author: Rohith Reddy Maddali
+date: 2026-12-12
+logsource:
+  product: gcp
+  service: gcp.audit
+detection:
+  selection:
+    gcp.audit.method_name|contains:
+      - 'setiampolicy'
+      - 'createserviceaccount'
+      - 'deleteserviceaccount'
+      - 'setserviceaccount'
+  condition: selection
+level: informational

@@ -1,0 +1,21 @@
+title: GCP IAM Permission Discovery
+id: 998c9ce6-a0a9-4935-a683-f43f4d520f89
+status: test
+description: >-
+  Programmatic IAM policy, permission and role queries by one principal using at least two different methods within 10 minutes (BEHAV-005). The Python rule also requires at least six calls; Sigma correlations take one condition, so this rule is broader.
+author: Rohith Reddy Maddali
+date: 2026-12-12
+tags:
+  - attack.discovery
+  - attack.t1069.003
+correlation:
+  type: value_count
+  rules:
+    - gcp_permission_discovery_call
+  group-by:
+    - gcp.audit.principal_email
+  timespan: 10m
+  condition:
+    gte: 2
+    field: gcp.audit.method_name
+level: medium

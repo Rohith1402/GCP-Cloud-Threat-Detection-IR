@@ -1,0 +1,9 @@
+// BEHAV-002 GCP Repeated Service Enablement | level: medium | correlation: event_count, 15m | built from rulepack/correlations/behav_002_repeated_service_enablement.yml
+let Events = GCPAuditLogs
+| where MethodName contains "serviceusage" and MethodName contains "enableservice"
+| project TimeGenerated, PrincipalEmail;
+Events
+| join kind=inner (Events | project PrincipalEmail, LaterTime = TimeGenerated) on PrincipalEmail
+| where LaterTime between (TimeGenerated .. TimeGenerated + 15m)
+| summarize EventCount = count() by PrincipalEmail, WindowStart = TimeGenerated
+| where EventCount >= 3

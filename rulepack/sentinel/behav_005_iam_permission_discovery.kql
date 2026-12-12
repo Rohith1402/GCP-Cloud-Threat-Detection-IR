@@ -1,0 +1,10 @@
+// BEHAV-005 GCP IAM Permission Discovery | level: medium | correlation: value_count, 10m | built from rulepack/correlations/behav_005_iam_permission_discovery.yml
+let Events = GCPAuditLogs
+| extend UserAgent = tostring(RequestMetadata.callerSuppliedUserAgent)
+| where (MethodName endswith "GetIamPolicy" or MethodName endswith "TestIamPermissions" or MethodName endswith "QueryGrantableRoles" or MethodName endswith "QueryTestablePermissions" or MethodName endswith "QueryAuditableServices" or MethodName endswith "ListRoles" or MethodName endswith "GetRole") and (not(UserAgent contains "Mozilla"))
+| project TimeGenerated, PrincipalEmail, Value = MethodName;
+Events
+| join kind=inner (Events | project PrincipalEmail, LaterTime = TimeGenerated, LaterValue = Value) on PrincipalEmail
+| where LaterTime between (TimeGenerated .. TimeGenerated + 10m)
+| summarize DistinctValues = dcount(LaterValue), EventCount = count() by PrincipalEmail, WindowStart = TimeGenerated
+| where DistinctValues >= 2

@@ -1,0 +1,7 @@
+``` CORR-002 GCP Service-Account Key Created Then IAM Policy Changed | level: critical | correlation: temporal_ordered, 60m | built from rulepack/correlations/corr_002_key_then_iam_change.yml ```
+index=gcp sourcetype="google:gcp:pubsub:message" data.protoPayload.methodName="*CreateServiceAccountKey"
+| eval step=1
+| append [search index=gcp sourcetype="google:gcp:pubsub:message" data.protoPayload.methodName="*SetIamPolicy" | eval step=2]
+| eval principal='data.protoPayload.authenticationInfo.principalEmail'
+| sort 0 -_time
+| transaction principal startswith=eval(step=1) endswith=eval(step=2) maxspan=60m
