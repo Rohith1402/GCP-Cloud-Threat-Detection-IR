@@ -19,7 +19,7 @@ A free, end-to-end Google Cloud threat detection and SOC project built in Python
 - **Attack emulation (purple team):** 6 real attack techniques run with Stratus Red Team in the lab project and scored against the detections. After tuning, 5 of 5 loggable attacks are identified by a specific rule (baseline: 1 of 5), with a mean time to detect of about 38 seconds. One technique is proven invisible to GCP audit logs.
 - **Real vs simulated:** every alert is labelled REAL, EMULATED, SIMULATED, SYNTHETIC or MIXED from its own evidence.
 - **Privacy:** the public site never shows emails, project IDs, resource names or raw logs; a leak check blocks publication otherwise.
-- **Tested:** 354 tests, including an end-to-end test that runs a simulated attack through every pipeline stage. GitHub Actions runs them on every push, together with a leak check of the published website data (synthetic test data only, no credentials).
+- **Tested:** 355 tests, including an end-to-end test that runs a simulated attack through every pipeline stage. GitHub Actions runs them on every push, together with a leak check of the published website data (synthetic test data only, no credentials).
 - **Free:** runs on free tiers with GCP billing disabled.
 
 ## Screenshots
@@ -55,7 +55,7 @@ Detections are only useful if they fire on real attacks. `emulation/` runs real 
 | Invite external user | T1098.003 | GCP-IAM-001 (generic) | GCP-IAM-007 | 31 s |
 | Backdoor service-account policy | T1098 | GCP-IAM-001 (generic) | GCP-IAM-007 | 53 s |
 | Disable audit logs | T1562.008 | GCP-IAM-001 (generic, wrong technique) | GCP-LOG-001 | 38 s |
-| Enumerate permissions | T1069.003 | not logged | not logged | - |
+| Enumerate permissions | T1069.003 | not detectable (not logged) | not detectable; its set-up caught by GCP-IAM-004, GCP-IAM-007 | - |
 
 **What the emulation found and fixed**
 

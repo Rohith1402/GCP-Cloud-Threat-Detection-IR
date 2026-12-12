@@ -591,7 +591,7 @@ const OUTCOME_LABELS = {
     detected: ["Detected", "low-tag"],
     correlation_only: ["Correlation only", "medium-tag"],
     missed: ["Missed", "critical-tag"],
-    missed_not_logged: ["Not logged", "critical-tag"]
+    missed_not_logged: ["Not detectable: GCP doesn't log this call", "synthetic-tag"]
 };
 
 function outcomeCell(result) {
@@ -604,6 +604,10 @@ function outcomeCell(result) {
     cell.appendChild(badge(text, cls));
     if (result.primary_rules && result.primary_rules.length) {
         cell.appendChild(el("span", "mono emulation-rules", result.primary_rules.join(", ")));
+    }
+    if (result.precursor_rules && result.precursor_rules.length) {
+        cell.appendChild(el("span", "emulation-rules",
+            "Set-up it needs was detected: " + result.precursor_rules.join(", ")));
     }
     return cell;
 }

@@ -257,7 +257,7 @@
                     <tbody id="emulationTable"></tbody>
                 </table>
             </div>
-            <p class="muted emulation-note">"Not logged": GCP does not write testIamPermissions calls to audit logs, so permission enumeration cannot be detected from them. Time to detect = delay until the event appears in Cloud Logging + one detection pipeline run.</p>
+            <p class="muted emulation-note">"Not detectable": GCP never writes testIamPermissions calls to audit logs, so permission enumeration itself cannot be seen. The set-up it needs (a new service account, a role grant) was detected. Time to detect = delay until the event appears in Cloud Logging + one detection pipeline run.</p>
         </section>
 
         <footer>

@@ -23,6 +23,9 @@ OUTPUT_FILE = ROOT / "website" / "data" / "emulation.json"
 # Rules that only say "an IAM policy changed" or "a service account was
 # created": a hit by these alone does not identify the attack.
 GENERIC_RULES = {"GCP-IAM-001", "GCP-IAM-004"}
+# Rules that catch the set-up an attacker needs first (a new service account,
+# a role grant, a key). Shown for techniques whose own call is never logged.
+PRECURSOR_RULES = {"GCP-IAM-002", "GCP-IAM-004", "GCP-IAM-005", "GCP-IAM-007"}
 
 
 def phase_of(label):
@@ -64,6 +67,8 @@ def public_result(row, with_timing):
         "specific": bool(set(rules) - GENERIC_RULES),
         "best_priority": row.get("best_priority"),
     }
+    if row["outcome"] == "missed_not_logged":
+        result["precursor_rules"] = sorted(set(row.get("setup_rules") or []) & PRECURSOR_RULES)
     if with_timing:
         result["log_latency_seconds"] = row.get("log_latency_seconds")
         result["time_to_detect_seconds"] = row.get("time_to_detect_seconds")

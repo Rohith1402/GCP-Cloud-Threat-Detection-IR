@@ -82,6 +82,13 @@ class PublicScorecardTests(unittest.TestCase):
         self.assertEqual(report["summary"]["after_specific"], 1)
         self.assertEqual(report["summary"]["mean_time_to_detect_seconds"], 31)
 
+    def test_not_logged_row_lists_detected_setup_only(self):
+        tech = "gcp.discovery.enumerate-permissions"
+        latest = {("after", tech): {"outcome": "missed_not_logged", "detecting_rules": [],
+                                    "setup_rules": ["GCP-IAM-004", "GCP-IAM-007", "CORR-002", "GCP-IAM-003"]}}
+        row = next(r for r in pub.build(latest, generated_at="x")["results"] if r["technique"] == tech)
+        self.assertEqual(row["after"]["precursor_rules"], ["GCP-IAM-004", "GCP-IAM-007"])
+
     def test_phase_of(self):
         self.assertEqual(pub.phase_of("baseline-2"), "baseline")
         self.assertEqual(pub.phase_of("after-fix-2"), "after")
