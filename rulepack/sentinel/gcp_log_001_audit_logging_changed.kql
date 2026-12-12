@@ -1,0 +1,4 @@
+// GCP-LOG-001 GCP Audit Logging Configuration Changed | level: high | built from rulepack/sigma/gcp_log_001_audit_logging_changed.yml
+GCPAuditLogs
+| extend UpdateMask = tostring(Request.updateMask)
+| where MethodName endswith "SetIamPolicy" and UpdateMask contains "auditConfigs"

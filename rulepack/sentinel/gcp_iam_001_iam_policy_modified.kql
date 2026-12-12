@@ -1,0 +1,3 @@
+// GCP-IAM-001 GCP IAM Policy Modified | level: medium | built from rulepack/sigma/gcp_iam_001_iam_policy_modified.yml
+GCPAuditLogs
+| where MethodName endswith "SetIamPolicy" and (not(MethodName =~ "google.cloud.resourcemanager.v3.Projects.SetIamPolicy"))

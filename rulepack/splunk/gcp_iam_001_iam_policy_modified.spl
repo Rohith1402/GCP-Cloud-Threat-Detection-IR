@@ -1,0 +1,2 @@
+``` GCP-IAM-001 GCP IAM Policy Modified | level: medium | built from rulepack/sigma/gcp_iam_001_iam_policy_modified.yml ```
+index=gcp sourcetype="google:gcp:pubsub:message" data.protoPayload.methodName="*SetIamPolicy" NOT data.protoPayload.methodName="google.cloud.resourcemanager.v3.Projects.SetIamPolicy"

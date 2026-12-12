@@ -1,0 +1,29 @@
+title: GCP Audit Logging Configuration Changed
+id: 38f0c57f-d643-431c-b001-8cc53c4fb1e5
+status: test
+description: |
+  An IAM policy change updated the project's audit-log configuration
+  (GCP-LOG-001). Attackers turn off Data Access logs to hide later
+  activity. GCP does not record what was removed in policyDelta, so a
+  single event cannot show whether logging went down or up: this rule
+  fires on every audit-config change. The Python pipeline compares the
+  configuration with the previous change and alerts only on a reduction.
+  Caught the Stratus Red Team technique gcp.defense-evasion.disable-audit-logs.
+references:
+  - https://github.com/Rohith1402/GCP-Cloud-Threat-Detection-IR
+author: Rohith Reddy Maddali
+date: 2026-12-12
+tags:
+  - attack.defense-evasion
+  - attack.t1562.008
+logsource:
+  product: gcp
+  service: gcp.audit
+detection:
+  selection:
+    gcp.audit.method_name|endswith: 'SetIamPolicy'
+    gcp.audit.update_mask|contains: 'auditConfigs'
+  condition: selection
+falsepositives:
+  - Turning audit logging on or extending it (review the new configuration)
+level: high

@@ -1,0 +1,5 @@
+// GCP-IAM-007 GCP Privileged Role Granted | level: high | built from rulepack/sigma/gcp_iam_007_privileged_role_granted.yml
+GCPAuditLogs
+| mv-expand BindingDelta = ServiceData.policyDelta.bindingDeltas
+| extend BindingAction = tostring(BindingDelta.action), BindingRole = tostring(BindingDelta.role), BindingMember = tostring(BindingDelta.member)
+| where MethodName endswith "SetIamPolicy" and BindingAction =~ "ADD" and (BindingRole in~ ("roles/owner", "roles/editor", "roles/resourcemanager.projectIamAdmin", "roles/iam.securityAdmin", "roles/iam.roleAdmin", "roles/iam.serviceAccountAdmin", "roles/iam.serviceAccountKeyAdmin", "roles/iam.serviceAccountTokenCreator", "roles/iam.serviceAccountUser", "roles/iam.workloadIdentityUser", "roles/logging.admin", "roles/logging.configWriter"))

@@ -1,0 +1,42 @@
+title: GCP Privileged Role Granted
+id: 550ae24f-742a-45cc-85d2-b2af26b5382d
+status: test
+description: |
+  An IAM policy change added a binding for a role that gives control of the
+  project, or lets a principal act as or mint credentials for other
+  identities (GCP-IAM-007). Evaluated per binding change, so the action and
+  the role must belong to the same binding. Caught the Stratus Red Team
+  techniques create-admin-service-account, invite-external-user and
+  backdoor-service-account-policy.
+references:
+  - https://github.com/Rohith1402/GCP-Cloud-Threat-Detection-IR
+author: Rohith Reddy Maddali
+date: 2026-12-12
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1098.003
+logsource:
+  product: gcp
+  service: gcp.audit
+detection:
+  selection:
+    gcp.audit.method_name|endswith: 'SetIamPolicy'
+    gcp.audit.binding.action: 'ADD'
+    gcp.audit.binding.role:
+      - 'roles/owner'
+      - 'roles/editor'
+      - 'roles/resourcemanager.projectIamAdmin'
+      - 'roles/iam.securityAdmin'
+      - 'roles/iam.roleAdmin'
+      - 'roles/iam.serviceAccountAdmin'
+      - 'roles/iam.serviceAccountKeyAdmin'
+      - 'roles/iam.serviceAccountTokenCreator'
+      - 'roles/iam.serviceAccountUser'
+      - 'roles/iam.workloadIdentityUser'
+      - 'roles/logging.admin'
+      - 'roles/logging.configWriter'
+  condition: selection
+falsepositives:
+  - Approved break-glass or onboarding of a new administrator
+level: high

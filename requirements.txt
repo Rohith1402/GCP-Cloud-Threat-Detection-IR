@@ -3,3 +3,6 @@ plotly==7.1.0
 pandas==2.3.3
 google-cloud-logging>=3.11
 pytest>=8.0
+pysigma==1.5.1
+pysigma-backend-splunk==2.1.0
+pysigma-backend-kusto==1.0.1

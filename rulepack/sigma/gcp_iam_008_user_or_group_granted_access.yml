@@ -1,0 +1,48 @@
+title: GCP User or Group Granted Access
+id: 905875c3-9e89-43b8-9c44-683990b4f124
+status: test
+description: |
+  An IAM policy change gave a person, group, whole domain or the public a
+  non-privileged role (GCP-IAM-008). Privileged roles are covered by
+  GCP-IAM-007. Outside or consumer accounts with project access are a
+  common persistence method.
+references:
+  - https://github.com/Rohith1402/GCP-Cloud-Threat-Detection-IR
+author: Rohith Reddy Maddali
+date: 2026-12-12
+tags:
+  - attack.persistence
+  - attack.t1098.003
+logsource:
+  product: gcp
+  service: gcp.audit
+detection:
+  selection:
+    gcp.audit.method_name|endswith: 'SetIamPolicy'
+    gcp.audit.binding.action: 'ADD'
+  selection_human:
+    - gcp.audit.binding.member|startswith:
+        - 'user:'
+        - 'group:'
+        - 'domain:'
+    - gcp.audit.binding.member:
+        - 'allUsers'
+        - 'allAuthenticatedUsers'
+  filter_privileged:
+    gcp.audit.binding.role:
+      - 'roles/owner'
+      - 'roles/editor'
+      - 'roles/resourcemanager.projectIamAdmin'
+      - 'roles/iam.securityAdmin'
+      - 'roles/iam.roleAdmin'
+      - 'roles/iam.serviceAccountAdmin'
+      - 'roles/iam.serviceAccountKeyAdmin'
+      - 'roles/iam.serviceAccountTokenCreator'
+      - 'roles/iam.serviceAccountUser'
+      - 'roles/iam.workloadIdentityUser'
+      - 'roles/logging.admin'
+      - 'roles/logging.configWriter'
+  condition: selection and selection_human and not filter_privileged
+falsepositives:
+  - Approved access requests for staff accounts
+level: medium

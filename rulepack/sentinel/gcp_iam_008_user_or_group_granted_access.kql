@@ -1,0 +1,5 @@
+// GCP-IAM-008 GCP User or Group Granted Access | level: medium | built from rulepack/sigma/gcp_iam_008_user_or_group_granted_access.yml
+GCPAuditLogs
+| mv-expand BindingDelta = ServiceData.policyDelta.bindingDeltas
+| extend BindingAction = tostring(BindingDelta.action), BindingRole = tostring(BindingDelta.role), BindingMember = tostring(BindingDelta.member)
+| where (MethodName endswith "SetIamPolicy" and BindingAction =~ "ADD") and ((BindingMember startswith "user:" or BindingMember startswith "group:" or BindingMember startswith "domain:") or (BindingMember in~ ("allUsers", "allAuthenticatedUsers"))) and (not((BindingRole in~ ("roles/owner", "roles/editor", "roles/resourcemanager.projectIamAdmin", "roles/iam.securityAdmin", "roles/iam.roleAdmin", "roles/iam.serviceAccountAdmin", "roles/iam.serviceAccountKeyAdmin", "roles/iam.serviceAccountTokenCreator", "roles/iam.serviceAccountUser", "roles/iam.workloadIdentityUser", "roles/logging.admin", "roles/logging.configWriter"))))

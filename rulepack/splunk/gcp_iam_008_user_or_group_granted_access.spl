@@ -1,0 +1,8 @@
+``` GCP-IAM-008 GCP User or Group Granted Access | level: medium | built from rulepack/sigma/gcp_iam_008_user_or_group_granted_access.yml ```
+index=gcp sourcetype="google:gcp:pubsub:message"
+| spath output=BindingDelta path="data.protoPayload.serviceData.policyDelta.bindingDeltas{}"
+| mvexpand BindingDelta
+| spath input=BindingDelta output=BindingAction path=action
+| spath input=BindingDelta output=BindingRole path=role
+| spath input=BindingDelta output=BindingMember path=member
+| search data.protoPayload.methodName="*SetIamPolicy" BindingAction="ADD" BindingMember IN ("user:*", "group:*", "domain:*") OR BindingMember IN ("allUsers", "allAuthenticatedUsers") NOT (BindingRole IN ("roles/owner", "roles/editor", "roles/resourcemanager.projectIamAdmin", "roles/iam.securityAdmin", "roles/iam.roleAdmin", "roles/iam.serviceAccountAdmin", "roles/iam.serviceAccountKeyAdmin", "roles/iam.serviceAccountTokenCreator", "roles/iam.serviceAccountUser", "roles/iam.workloadIdentityUser", "roles/logging.admin", "roles/logging.configWriter"))
