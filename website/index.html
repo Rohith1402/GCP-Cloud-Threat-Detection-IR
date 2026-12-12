@@ -25,6 +25,7 @@
             <a href="#tuning">◈ Tuning &amp; Quality</a>
             <a href="#threats">◎ MITRE ATT&amp;CK</a>
             <a href="#emulation">⚔ Attack Emulation</a>
+            <a href="reports.html">▤ Incident Reports</a>
         </nav>
 
         <div class="sidebar-bottom">
@@ -257,7 +258,8 @@
                     <tbody id="emulationTable"></tbody>
                 </table>
             </div>
-            <p class="muted emulation-note">"Not detectable": GCP never writes testIamPermissions calls to audit logs, so permission enumeration itself cannot be seen. The set-up it needs (a new service account, a role grant) was detected. Time to detect = delay until the event appears in Cloud Logging + one detection pipeline run.</p>
+            <p class="muted emulation-note">"Not detectable": GCP never writes testIamPermissions calls to audit logs, so permission enumeration itself cannot be seen. The set-up it needs (a new service account and a key for it) was detected in the run where it was logged. Time to detect = delay until the event appears in Cloud Logging + one detection pipeline run.</p>
+            <p class="emulation-note"><a href="reports.html">Read the incident report for each attack →</a></p>
         </section>
 
         <footer>

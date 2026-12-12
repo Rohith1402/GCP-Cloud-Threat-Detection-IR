@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cyber SOC incident reports for authorised attack emulation in a GCP lab">
+    <title>Incident Reports | Cyber SOC</title>
+    <link rel="stylesheet" href="reports.css">
+</head>
+<body>
+    <header class="bar">
+        <a class="back" href="index.html">← Cyber SOC dashboard</a>
+        <span class="tag emulated">EMULATED</span>
+    </header>
+
+    <main class="page">
+        <section id="listView">
+            <p class="eyebrow">INCIDENT REPORTS</p>
+            <h1>Attack emulation incident reports</h1>
+            <p class="lead">One report for each attack technique run with Stratus Red Team in the lab project on purpose. Each follows the NIST SP 800-61 incident-handling phases: detection and analysis; containment, eradication and recovery; post-incident activity. These are authorised tests, not real incidents. Identities are masked and times are shown in IST.</p>
+            <div id="reportList" class="cards"></div>
+        </section>
+
+        <article id="reportView" hidden></article>
+        <p id="status" class="muted"></p>
+    </main>
+
+    <script src="reports.js"></script>
+</body>
+</html>

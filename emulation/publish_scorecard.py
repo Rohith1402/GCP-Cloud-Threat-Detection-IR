@@ -17,14 +17,17 @@ sys.path.insert(0, str(ROOT))
 
 from detection.publish_website_data import Sanitiser, check_for_leaks  # noqa: E402
 from emulation.techniques import TECHNIQUES  # noqa: E402
+from emulation.windows import load_runs, setup_evidence  # noqa: E402
 
 PRIVATE_DIR = ROOT / "reports" / "emulation"
 OUTPUT_FILE = ROOT / "website" / "data" / "emulation.json"
+ALERTS_FILE = ROOT / "website" / "data" / "soc_alerts.json"
 # Rules that only say "an IAM policy changed" or "a service account was
 # created": a hit by these alone does not identify the attack.
 GENERIC_RULES = {"GCP-IAM-001", "GCP-IAM-004"}
 # Rules that catch the set-up an attacker needs first (a new service account,
-# a role grant, a key). Shown for techniques whose own call is never logged.
+# a role grant, a key). Shown for techniques whose own call is never logged,
+# taken from the technique's own run window (see emulation/windows.py).
 PRECURSOR_RULES = {"GCP-IAM-002", "GCP-IAM-004", "GCP-IAM-005", "GCP-IAM-007"}
 
 
@@ -57,7 +60,7 @@ def collect(private_dir=PRIVATE_DIR):
     return latest
 
 
-def public_result(row, with_timing):
+def public_result(row, with_timing, setup=None):
     if not row:
         return None
     rules = primary_rules(row)
@@ -67,15 +70,17 @@ def public_result(row, with_timing):
         "specific": bool(set(rules) - GENERIC_RULES),
         "best_priority": row.get("best_priority"),
     }
-    if row["outcome"] == "missed_not_logged":
-        result["precursor_rules"] = sorted(set(row.get("setup_rules") or []) & PRECURSOR_RULES)
+    if row["outcome"] == "missed_not_logged" and setup:
+        result["precursor_rules"] = setup["rules"]
+        result["precursor_run"] = setup["run"]
     if with_timing:
         result["log_latency_seconds"] = row.get("log_latency_seconds")
         result["time_to_detect_seconds"] = row.get("time_to_detect_seconds")
     return result
 
 
-def build(latest, generated_at=None):
+def build(latest, generated_at=None, setup=None):
+    setup = setup or {}
     rows = []
     for technique, meta in TECHNIQUES.items():
         rows.append({
@@ -86,7 +91,7 @@ def build(latest, generated_at=None):
             # Baseline timings from the first run were measured after all
             # techniques had run, so only after-fix timings are published.
             "baseline": public_result(latest.get(("baseline", technique)), with_timing=False),
-            "after": public_result(latest.get(("after", technique)), with_timing=True),
+            "after": public_result(latest.get(("after", technique)), with_timing=True, setup=setup.get(technique)),
         })
 
     def count(phase, test):
@@ -115,7 +120,14 @@ def build(latest, generated_at=None):
 
 
 def main():
-    report = build(collect())
+    alerts = json.loads(ALERTS_FILE.read_text(encoding="utf-8"))["alerts"]
+    runs = load_runs(PRIVATE_DIR)
+    setup = {}
+    for technique in TECHNIQUES:
+        found = setup_evidence(alerts, runs, technique, PRECURSOR_RULES)
+        if found:
+            setup[technique] = {"rules": found["rules"], "run": found["run"]}
+    report = build(collect(), setup=setup)
     check_for_leaks(report, Sanitiser(report))
     OUTPUT_FILE.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     s = report["summary"]

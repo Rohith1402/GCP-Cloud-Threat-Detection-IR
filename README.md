@@ -20,7 +20,7 @@ A free, end-to-end Google Cloud threat detection and SOC project built in Python
 - **Detection rule pack:** the 7 audit-log rules as Sigma rules, converted to Splunk SPL and Microsoft Sentinel KQL with the official pySigma backends. Tests prove they catch the same events as the Python rules; CI fails if a query is out of date. See [rulepack/](rulepack/README.md).
 - **Real vs simulated:** every alert is labelled REAL, EMULATED, SIMULATED, SYNTHETIC or MIXED from its own evidence.
 - **Privacy:** the public site never shows emails, project IDs, resource names or raw logs; a leak check blocks publication otherwise.
-- **Tested:** 368 tests, including an end-to-end test that runs a simulated attack through every pipeline stage. GitHub Actions runs them on every push, together with a leak check of the published website data (synthetic test data only, no credentials).
+- **Tested:** 375 tests, including an end-to-end test that runs a simulated attack through every pipeline stage. GitHub Actions runs them on every push, together with a leak check of the published website data (synthetic test data only, no credentials).
 - **Free:** runs on free tiers with GCP billing disabled.
 
 ## Screenshots
@@ -56,7 +56,7 @@ Detections are only useful if they fire on real attacks. `emulation/` runs real 
 | Invite external user | T1098.003 | GCP-IAM-001 (generic) | GCP-IAM-007 | 31 s |
 | Backdoor service-account policy | T1098 | GCP-IAM-001 (generic) | GCP-IAM-007 | 53 s |
 | Disable audit logs | T1562.008 | GCP-IAM-001 (generic, wrong technique) | GCP-LOG-001 | 38 s |
-| Enumerate permissions | T1069.003 | not detectable (not logged) | not detectable; its set-up caught by GCP-IAM-004, GCP-IAM-007 | - |
+| Enumerate permissions | T1069.003 | not detectable (not logged) | not detectable; its set-up (new service account and key) caught by GCP-IAM-004 and GCP-IAM-002 | - |
 
 **What the emulation found and fixed**
 
@@ -64,6 +64,8 @@ Detections are only useful if they fire on real attacks. `emulation/` runs real 
 - **Wrong ATT&CK technique:** disabling audit logs was mapped to T1098.003. It is now GCP-LOG-001, T1562.008 (Defense Evasion). Audit-config changes are not in `policyDelta`, so they are found by comparing the audit config between events.
 - **Duplicate alerts:** one key creation produced 29 correlation alerts; correlations are now grouped per key and per service account. Near-empty duplicate log entries written by the v3 API are skipped.
 - **Telemetry gap:** `testIamPermissions` is never written to GCP audit logs, even with Data Access logs on, so permission enumeration cannot be detected from logs. This is reported as a gap, not hidden.
+
+**Incident reports.** `python -m emulation.incident_reports` writes one report per technique (`website/data/incident_reports.json`, shown on the dashboard's [Incident Reports](website/reports.html) page). Each follows the NIST SP 800-61 phases: summary and impact, detection and analysis (rule, priority and why, time to detect), a timeline split into set-up, attack and clean-up, containment steps, what was done in the lab, and lessons learned. Reports use the exact run windows, so an alert from a neighbouring technique is never attributed to the wrong attack.
 
 Raw run files stay private in `reports/emulation/` (git-ignored).
 
@@ -119,7 +121,7 @@ python3 -m http.server 8000 --directory website  # preview the public site
 | 4 | Behaviour detection, MITRE enrichment and coverage matrix, risk prioritisation, alert tuning and detection quality, website integration, end-to-end testing |
 | 5 | AI-assisted triage with a local LLM: advisory, sanitised, injection-resistant, validated |
 | 5.1 | Discovery detection on real Data Access logs (BEHAV-004, BEHAV-005), MITRE coverage 7 → 8 tactics |
-| 6 | GitHub Actions CI; purple-team attack emulation with Stratus Red Team, IAM policy-change and audit-config detections (GCP-IAM-007, GCP-IAM-008, GCP-LOG-001), EMULATED labelling and a public scorecard; Sigma / SPL / KQL rule pack with parity tests |
+| 6 | GitHub Actions CI; purple-team attack emulation with Stratus Red Team, IAM policy-change and audit-config detections (GCP-IAM-007, GCP-IAM-008, GCP-LOG-001), EMULATED labelling and a public scorecard; Sigma / SPL / KQL rule pack with parity tests; NIST SP 800-61 incident reports for each emulated attack |
 
 ## Design principles
 

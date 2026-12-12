@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T15:05:26+00:00",
+  "generated_at": "2026-12-12T15:25:52+00:00",
   "data": "EMULATED - authorised Stratus Red Team attacks in the lab project",
   "tool": "Stratus Red Team",
   "summary": {
@@ -120,11 +120,7 @@
         "outcome": "missed_not_logged",
         "primary_rules": [],
         "specific": false,
-        "best_priority": null,
-        "precursor_rules": [
-          "GCP-IAM-002",
-          "GCP-IAM-004"
-        ]
+        "best_priority": null
       },
       "after": {
         "outcome": "missed_not_logged",
@@ -132,9 +128,10 @@
         "specific": false,
         "best_priority": null,
         "precursor_rules": [
-          "GCP-IAM-004",
-          "GCP-IAM-007"
+          "GCP-IAM-002",
+          "GCP-IAM-004"
         ],
+        "precursor_run": "baseline-2",
         "log_latency_seconds": null,
         "time_to_detect_seconds": null
       }

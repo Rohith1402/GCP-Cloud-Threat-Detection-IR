@@ -3,7 +3,7 @@
   python scripts/check_public_data.py [path ...]
 
 Runs the publisher's own leak check over the committed JSON (default:
-website/data/soc_alerts.json and emulation.json) and exits with status 1 if an unmasked email,
+website/data/soc_alerts.json, emulation.json and incident_reports.json) and exits with status 1 if an unmasked email,
 GCP resource name, project identifier or long numeric ID is found. Used by
 the GitHub Actions workflow on every push.
 """
@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT))
 
 from detection.publish_website_data import Sanitiser, SanitisationError, check_for_leaks  # noqa: E402
 
-DEFAULT_FILES = [ROOT / "website" / "data" / name for name in ("soc_alerts.json", "emulation.json")]
+DEFAULT_FILES = [ROOT / "website" / "data" / name for name in ("soc_alerts.json", "emulation.json", "incident_reports.json")]
 
 
 def check_file(path):

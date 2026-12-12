@@ -606,8 +606,9 @@ function outcomeCell(result) {
         cell.appendChild(el("span", "mono emulation-rules", result.primary_rules.join(", ")));
     }
     if (result.precursor_rules && result.precursor_rules.length) {
+        const run = result.precursor_run ? ` (run ${result.precursor_run})` : "";
         cell.appendChild(el("span", "emulation-rules",
-            "Set-up it needs was detected: " + result.precursor_rules.join(", ")));
+            "Set-up it needs was detected: " + result.precursor_rules.join(", ") + run));
     }
     return cell;
 }

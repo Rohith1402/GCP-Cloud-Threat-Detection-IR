@@ -82,12 +82,20 @@ class PublicScorecardTests(unittest.TestCase):
         self.assertEqual(report["summary"]["after_specific"], 1)
         self.assertEqual(report["summary"]["mean_time_to_detect_seconds"], 31)
 
-    def test_not_logged_row_lists_detected_setup_only(self):
+    def test_not_logged_row_shows_setup_from_its_own_run(self):
         tech = "gcp.discovery.enumerate-permissions"
         latest = {("after", tech): {"outcome": "missed_not_logged", "detecting_rules": [],
-                                    "setup_rules": ["GCP-IAM-004", "GCP-IAM-007", "CORR-002", "GCP-IAM-003"]}}
+                                    "setup_rules": ["GCP-IAM-007"]}}   # scorer margin: not used
+        setup = {tech: {"rules": ["GCP-IAM-002", "GCP-IAM-004"], "run": "baseline-2"}}
+        row = next(r for r in pub.build(latest, generated_at="x", setup=setup)["results"] if r["technique"] == tech)
+        self.assertEqual(row["after"]["precursor_rules"], ["GCP-IAM-002", "GCP-IAM-004"])
+        self.assertEqual(row["after"]["precursor_run"], "baseline-2")
+
+    def test_not_logged_row_without_setup_evidence_claims_nothing(self):
+        tech = "gcp.discovery.enumerate-permissions"
+        latest = {("after", tech): {"outcome": "missed_not_logged", "detecting_rules": [], "setup_rules": ["GCP-IAM-007"]}}
         row = next(r for r in pub.build(latest, generated_at="x")["results"] if r["technique"] == tech)
-        self.assertEqual(row["after"]["precursor_rules"], ["GCP-IAM-004", "GCP-IAM-007"])
+        self.assertNotIn("precursor_rules", row["after"])
 
     def test_phase_of(self):
         self.assertEqual(pub.phase_of("baseline-2"), "baseline")

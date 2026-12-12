@@ -1,0 +1,742 @@
+{
+  "generated_at": "2026-12-12T15:25:52+00:00",
+  "data": "EMULATED - authorised Stratus Red Team attacks in the lab project",
+  "framework": "NIST SP 800-61 incident handling phases",
+  "reports": [
+    {
+      "id": "IR-EMU-01",
+      "title": "Service-account key created for persistence",
+      "technique": "gcp.persistence.create-service-account-key",
+      "technique_name": "Create a service-account key",
+      "attack": "T1098.001 Additional Cloud Credentials",
+      "tactic": "Persistence",
+      "data_label": "EMULATED",
+      "status": "Closed: authorised attack emulation (benign true positive)",
+      "severity": "CRITICAL",
+      "date": "2026-12-12",
+      "run": "after-fix",
+      "summary": "A new service account was created and a user-managed key was made for it. Anyone holding the key file can act as that service account from outside Google Cloud until the key is deleted.",
+      "impact": "Long-lived credential for a service account; usable from any network.",
+      "headline": "google.iam.admin.v1.CreateServiceAccountKey. Service: iam.googleapis.com.",
+      "detection": {
+        "outcome": "Detected",
+        "rules": [
+          "GCP-IAM-002"
+        ],
+        "priority": "P1",
+        "time_to_detect_seconds": 33,
+        "log_latency_seconds": 28,
+        "score_factors": [
+          {
+            "factor": "Rule risk score",
+            "adjustment": 90,
+            "reason": "Base score from GCP-IAM-002"
+          },
+          {
+            "factor": "Privileged principal",
+            "adjustment": 10,
+            "reason": "Principal also has privilege findings: GCP-IAM-005, GCP-IAM-006"
+          },
+          {
+            "factor": "Multiple signals",
+            "adjustment": 10,
+            "reason": "16 different rules fired for this principal"
+          },
+          {
+            "factor": "High-impact tactic",
+            "adjustment": 5,
+            "reason": "MITRE tactic: Privilege Escalation"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "time": "2026-12-12T06:40:46Z",
+          "event": "Attack started (Stratus Red Team detonation)"
+        },
+        {
+          "time": "2026-12-12T06:41:14Z",
+          "event": "Attack event visible in Cloud Logging (+28s)"
+        },
+        {
+          "time": "2026-12-12T06:41:19Z",
+          "event": "Alert raised by the pipeline: GCP-IAM-002 (time to detect 33s)"
+        }
+      ],
+      "timeline": [
+        {
+          "time": "2026-12-12T06:40:12Z",
+          "rule_id": "GCP-IAM-004",
+          "rule_name": "Service Account Creation",
+          "priority": "P3",
+          "what": "google.iam.admin.v1.CreateServiceAccount. Service: iam.googleapis.com.",
+          "phase": "Set-up"
+        },
+        {
+          "time": "2026-12-12T06:40:47Z",
+          "rule_id": "GCP-IAM-002",
+          "rule_name": "Service Account Key Creation",
+          "priority": "P1",
+          "what": "google.iam.admin.v1.CreateServiceAccountKey. Service: iam.googleapis.com.",
+          "phase": "Attack"
+        },
+        {
+          "time": "2026-12-12T06:41:06Z",
+          "rule_id": "GCP-IAM-003",
+          "rule_name": "Service Account Key Deletion",
+          "priority": "P1",
+          "what": "google.iam.admin.v1.DeleteServiceAccountKey. Service: iam.googleapis.com.",
+          "phase": "Clean-up"
+        }
+      ],
+      "linked_alerts": [
+        {
+          "time": "2026-12-12T06:40:12Z",
+          "rule_id": "BEHAV-001",
+          "rule_name": "Administrative Activity Spike",
+          "priority": "P1",
+          "what": "Multiple security-sensitive IAM operations by one principal within a short time window."
+        },
+        {
+          "time": "2026-12-12T06:40:12Z",
+          "rule_id": "BEHAV-003",
+          "rule_name": "Unusual Service Account Administration",
+          "priority": "P1",
+          "what": "Service account creation followed by key creation by the same principal within a short time window."
+        },
+        {
+          "time": "2026-12-12T06:40:12Z",
+          "rule_id": "CORR-001",
+          "rule_name": "Service Account Creation Followed by Key Creation",
+          "priority": "P1",
+          "what": "A principal created a service account and then created 1 service account key(s) within 60 minutes."
+        },
+        {
+          "time": "2026-12-12T06:40:12Z",
+          "rule_id": "CORR-003",
+          "rule_name": "Repeated Sensitive Administrative Activity",
+          "priority": "P1",
+          "what": "The same principal performed at least three sensitive administrative actions within 15 minutes."
+        },
+        {
+          "time": "2026-12-12T06:40:14Z",
+          "rule_id": "BEHAV-004",
+          "rule_name": "Cloud Account Enumeration",
+          "priority": "P3",
+          "what": "Burst of programmatic (API/CLI) service-account and key enumeration by one principal using several different discovery methods. Requires contextual review."
+        },
+        {
+          "time": "2026-12-12T06:40:47Z",
+          "rule_id": "CORR-002",
+          "rule_name": "Service Account Key Creation Followed by IAM Policy Modification",
+          "priority": "P1",
+          "what": "A principal created a service account key and then modified IAM policies 16 time(s) within 60 minutes."
+        }
+      ],
+      "response": {
+        "containment": [
+          "Delete the new key.",
+          "Review what the service account can access and any activity by it since the key was created.",
+          "Disable the service account if the key cannot be explained."
+        ],
+        "lab_actions": [
+          "Stratus Red Team's clean-up reverted the change straight after the attack.",
+          "The emulation runner deleted any leftover test service accounts.",
+          "Checked afterwards: no test accounts left and the project IAM policy back to the owner only."
+        ]
+      },
+      "lessons": {
+        "before_tuning": "GCP-IAM-002",
+        "after_tuning": "GCP-IAM-002",
+        "prevention": [
+          "Enforce the organisation policy iam.disableServiceAccountKeyCreation where keys are not needed.",
+          "Prefer short-lived credentials (workload identity federation, impersonation) over key files."
+        ]
+      }
+    },
+    {
+      "id": "IR-EMU-02",
+      "title": "New service account given the Owner role",
+      "technique": "gcp.persistence.create-admin-service-account",
+      "technique_name": "Create an admin service account",
+      "attack": "T1098.003 Additional Cloud Roles",
+      "tactic": "Persistence, Privilege Escalation",
+      "data_label": "EMULATED",
+      "status": "Closed: authorised attack emulation (benign true positive)",
+      "severity": "CRITICAL",
+      "date": "2026-12-12",
+      "run": "after-fix-2",
+      "summary": "A new service account was created and granted roles/owner on the project. Owner gives full control, including changing IAM, so this is a classic way to keep admin access after the original foothold is removed.",
+      "impact": "Full control of the project through a new identity.",
+      "headline": "SetIamPolicy. Service: cloudresourcemanager.googleapis.com. roles/owner granted to a serviceAccount (iam.gserviceaccount.com).",
+      "detection": {
+        "outcome": "Detected",
+        "rules": [
+          "GCP-IAM-004",
+          "GCP-IAM-007"
+        ],
+        "priority": "P1",
+        "time_to_detect_seconds": 35,
+        "log_latency_seconds": 30,
+        "score_factors": [
+          {
+            "factor": "Rule risk score",
+            "adjustment": 95,
+            "reason": "Base score from GCP-IAM-007"
+          },
+          {
+            "factor": "Confidence",
+            "adjustment": 5,
+            "reason": "High confidence detection"
+          },
+          {
+            "factor": "Privileged principal",
+            "adjustment": 10,
+            "reason": "Principal also has privilege findings: GCP-IAM-005, GCP-IAM-006"
+          },
+          {
+            "factor": "Multiple signals",
+            "adjustment": 10,
+            "reason": "16 different rules fired for this principal"
+          },
+          {
+            "factor": "High-impact tactic",
+            "adjustment": 5,
+            "reason": "MITRE tactic: Privilege Escalation"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "time": "2026-12-12T07:03:33Z",
+          "event": "Attack started (Stratus Red Team detonation)"
+        },
+        {
+          "time": "2026-12-12T07:04:03Z",
+          "event": "Attack event visible in Cloud Logging (+30s)"
+        },
+        {
+          "time": "2026-12-12T07:04:08Z",
+          "event": "Alert raised by the pipeline: GCP-IAM-004, GCP-IAM-007 (time to detect 35s)"
+        }
+      ],
+      "timeline": [
+        {
+          "time": "2026-12-12T07:03:35Z",
+          "rule_id": "GCP-IAM-004",
+          "rule_name": "Service Account Creation",
+          "priority": "P3",
+          "what": "google.iam.admin.v1.CreateServiceAccount. Service: iam.googleapis.com.",
+          "phase": "Attack"
+        },
+        {
+          "time": "2026-12-12T07:03:37Z",
+          "rule_id": "GCP-IAM-007",
+          "rule_name": "Privileged Role Granted",
+          "priority": "P1",
+          "what": "SetIamPolicy. Service: cloudresourcemanager.googleapis.com. roles/owner granted to a serviceAccount (iam.gserviceaccount.com).",
+          "phase": "Attack"
+        },
+        {
+          "time": "2026-12-12T07:03:55Z",
+          "rule_id": "GCP-IAM-001",
+          "rule_name": "IAM Policy Modification",
+          "priority": "P1",
+          "what": "SetIamPolicy. Service: cloudresourcemanager.googleapis.com.",
+          "phase": "Clean-up"
+        }
+      ],
+      "linked_alerts": [],
+      "response": {
+        "containment": [
+          "Remove the Owner binding from the project IAM policy.",
+          "Disable, then delete, the service account and any keys it has.",
+          "Review everything the creating principal did in the same session."
+        ],
+        "lab_actions": [
+          "Stratus Red Team's clean-up reverted the change straight after the attack.",
+          "The emulation runner deleted any leftover test service accounts.",
+          "Checked afterwards: no test accounts left and the project IAM policy back to the owner only."
+        ]
+      },
+      "lessons": {
+        "before_tuning": "GCP-IAM-001, GCP-IAM-004",
+        "after_tuning": "GCP-IAM-004, GCP-IAM-007",
+        "prevention": [
+          "Limit who holds resourcemanager.projects.setIamPolicy.",
+          "Alert on every privileged role grant (GCP-IAM-007) and review it within the SLA."
+        ]
+      }
+    },
+    {
+      "id": "IR-EMU-03",
+      "title": "External consumer account given Editor access",
+      "technique": "gcp.persistence.invite-external-user",
+      "technique_name": "Invite an external user to the project",
+      "attack": "T1098.003 Additional Cloud Roles",
+      "tactic": "Persistence",
+      "data_label": "EMULATED",
+      "status": "Closed: authorised attack emulation (benign true positive)",
+      "severity": "CRITICAL",
+      "date": "2026-12-12",
+      "run": "after-fix",
+      "summary": "An account from outside the organisation (a consumer gmail.com address) was granted roles/editor on the project. An outside account with project access survives password resets and offboarding of internal staff.",
+      "impact": "Write access to most project resources for an identity the organisation does not control.",
+      "headline": "SetIamPolicy. Service: cloudresourcemanager.googleapis.com. roles/editor granted to a user (gmail.com).",
+      "detection": {
+        "outcome": "Detected",
+        "rules": [
+          "GCP-IAM-007"
+        ],
+        "priority": "P1",
+        "time_to_detect_seconds": 31,
+        "log_latency_seconds": 26,
+        "score_factors": [
+          {
+            "factor": "Rule risk score",
+            "adjustment": 95,
+            "reason": "Base score from GCP-IAM-007"
+          },
+          {
+            "factor": "Confidence",
+            "adjustment": 5,
+            "reason": "High confidence detection"
+          },
+          {
+            "factor": "Privileged principal",
+            "adjustment": 10,
+            "reason": "Principal also has privilege findings: GCP-IAM-005, GCP-IAM-006"
+          },
+          {
+            "factor": "Multiple signals",
+            "adjustment": 10,
+            "reason": "16 different rules fired for this principal"
+          },
+          {
+            "factor": "High-impact tactic",
+            "adjustment": 5,
+            "reason": "MITRE tactic: Privilege Escalation"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "time": "2026-12-12T06:42:54Z",
+          "event": "Attack started (Stratus Red Team detonation)"
+        },
+        {
+          "time": "2026-12-12T06:43:20Z",
+          "event": "Attack event visible in Cloud Logging (+26s)"
+        },
+        {
+          "time": "2026-12-12T06:43:25Z",
+          "event": "Alert raised by the pipeline: GCP-IAM-007 (time to detect 31s)"
+        }
+      ],
+      "timeline": [
+        {
+          "time": "2026-12-12T06:42:56Z",
+          "rule_id": "GCP-IAM-007",
+          "rule_name": "Privileged Role Granted",
+          "priority": "P1",
+          "what": "SetIamPolicy. Service: cloudresourcemanager.googleapis.com. roles/editor granted to a user (gmail.com).",
+          "phase": "Attack"
+        },
+        {
+          "time": "2026-12-12T06:43:17Z",
+          "rule_id": "GCP-IAM-001",
+          "rule_name": "IAM Policy Modification",
+          "priority": "P1",
+          "what": "SetIamPolicy. Service: cloudresourcemanager.googleapis.com.",
+          "phase": "Clean-up"
+        }
+      ],
+      "linked_alerts": [],
+      "response": {
+        "containment": [
+          "Remove the binding for the external account.",
+          "Review what the account did while it had access.",
+          "Confirm with the project owner whether the invite was requested."
+        ],
+        "lab_actions": [
+          "Stratus Red Team's clean-up reverted the change straight after the attack.",
+          "The emulation runner deleted any leftover test service accounts.",
+          "Checked afterwards: no test accounts left and the project IAM policy back to the owner only."
+        ]
+      },
+      "lessons": {
+        "before_tuning": "GCP-IAM-001",
+        "after_tuning": "GCP-IAM-007",
+        "prevention": [
+          "Enforce the organisation policy iam.allowedPolicyMemberDomains (domain-restricted sharing)."
+        ]
+      }
+    },
+    {
+      "id": "IR-EMU-04",
+      "title": "Service account backdoored for an external account",
+      "technique": "gcp.persistence.backdoor-service-account-policy",
+      "technique_name": "Backdoor a service account's IAM policy",
+      "attack": "T1098 Account Manipulation",
+      "tactic": "Persistence",
+      "data_label": "EMULATED",
+      "status": "Closed: authorised attack emulation (benign true positive)",
+      "severity": "CRITICAL",
+      "date": "2026-12-12",
+      "run": "after-fix-2",
+      "summary": "An outside consumer account was given roles/iam.serviceAccountTokenCreator on a service account's own IAM policy. It can then mint tokens and act as that service account. Project-level IAM reviews miss this, because the grant sits on the service account, not the project.",
+      "impact": "An external identity can impersonate the service account and use all of its access.",
+      "headline": "google.iam.admin.v1.SetIAMPolicy. Service: iam.googleapis.com. roles/iam.serviceAccountTokenCreator granted to a user (gmail.com).",
+      "detection": {
+        "outcome": "Detected",
+        "rules": [
+          "GCP-IAM-007"
+        ],
+        "priority": "P1",
+        "time_to_detect_seconds": 53,
+        "log_latency_seconds": 48,
+        "score_factors": [
+          {
+            "factor": "Rule risk score",
+            "adjustment": 95,
+            "reason": "Base score from GCP-IAM-007"
+          },
+          {
+            "factor": "Confidence",
+            "adjustment": 5,
+            "reason": "High confidence detection"
+          },
+          {
+            "factor": "Privileged principal",
+            "adjustment": 10,
+            "reason": "Principal also has privilege findings: GCP-IAM-005, GCP-IAM-006"
+          },
+          {
+            "factor": "Multiple signals",
+            "adjustment": 10,
+            "reason": "16 different rules fired for this principal"
+          },
+          {
+            "factor": "High-impact tactic",
+            "adjustment": 5,
+            "reason": "MITRE tactic: Privilege Escalation"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "time": "2026-12-12T07:04:57Z",
+          "event": "Attack started (Stratus Red Team detonation)"
+        },
+        {
+          "time": "2026-12-12T07:05:45Z",
+          "event": "Attack event visible in Cloud Logging (+48s)"
+        },
+        {
+          "time": "2026-12-12T07:05:50Z",
+          "event": "Alert raised by the pipeline: GCP-IAM-007 (time to detect 53s)"
+        }
+      ],
+      "timeline": [
+        {
+          "time": "2026-12-12T07:04:10Z",
+          "rule_id": "GCP-IAM-004",
+          "rule_name": "Service Account Creation",
+          "priority": "P3",
+          "what": "google.iam.admin.v1.CreateServiceAccount. Service: iam.googleapis.com.",
+          "phase": "Set-up"
+        },
+        {
+          "time": "2026-12-12T07:04:20Z",
+          "rule_id": "GCP-IAM-001",
+          "rule_name": "IAM Policy Modification",
+          "priority": "P1",
+          "what": "SetIamPolicy. Service: cloudresourcemanager.googleapis.com.",
+          "phase": "Set-up"
+        },
+        {
+          "time": "2026-12-12T07:05:01Z",
+          "rule_id": "GCP-IAM-007",
+          "rule_name": "Privileged Role Granted",
+          "priority": "P1",
+          "what": "google.iam.admin.v1.SetIAMPolicy. Service: iam.googleapis.com. roles/iam.serviceAccountTokenCreator granted to a user (gmail.com).",
+          "phase": "Attack"
+        },
+        {
+          "time": "2026-12-12T07:05:21Z",
+          "rule_id": "GCP-IAM-001",
+          "rule_name": "IAM Policy Modification",
+          "priority": "P1",
+          "what": "google.iam.admin.v1.SetIAMPolicy. Service: iam.googleapis.com.",
+          "phase": "Clean-up"
+        },
+        {
+          "time": "2026-12-12T07:05:31Z",
+          "rule_id": "GCP-IAM-001",
+          "rule_name": "IAM Policy Modification",
+          "priority": "P1",
+          "what": "SetIamPolicy. Service: cloudresourcemanager.googleapis.com.",
+          "phase": "Clean-up"
+        }
+      ],
+      "linked_alerts": [],
+      "response": {
+        "containment": [
+          "Remove the binding from the service account's IAM policy.",
+          "Review token creation and activity by the service account since the change.",
+          "Rotate or disable the service account if it was used."
+        ],
+        "lab_actions": [
+          "Stratus Red Team's clean-up reverted the change straight after the attack.",
+          "The emulation runner deleted any leftover test service accounts.",
+          "Checked afterwards: no test accounts left and the project IAM policy back to the owner only."
+        ]
+      },
+      "lessons": {
+        "before_tuning": "GCP-IAM-001",
+        "after_tuning": "GCP-IAM-007",
+        "prevention": [
+          "Enforce domain-restricted sharing (iam.allowedPolicyMemberDomains).",
+          "Include service-account IAM policies, not only the project policy, in access reviews."
+        ]
+      }
+    },
+    {
+      "id": "IR-EMU-05",
+      "title": "Data Access audit logging turned off",
+      "technique": "gcp.defense-evasion.disable-audit-logs",
+      "technique_name": "Disable Data Access audit logs",
+      "attack": "T1562.008 Disable or Modify Cloud Logs",
+      "tactic": "Defense Evasion",
+      "data_label": "EMULATED",
+      "status": "Closed: authorised attack emulation (benign true positive)",
+      "severity": "CRITICAL",
+      "date": "2026-12-12",
+      "run": "after-fix",
+      "summary": "The project's audit configuration was changed to stop Data Access logs (DATA_READ and DATA_WRITE) for Cloud Storage. Attackers do this before reading or changing data, so the later activity leaves no trace.",
+      "impact": "Loss of visibility: later reads and writes of Cloud Storage data would not be logged.",
+      "headline": "SetIamPolicy. Service: cloudresourcemanager.googleapis.com. Audit logging removed: storage.googleapis.com:DATA_READ, storage.googleapis.com:DATA_WRITE.",
+      "detection": {
+        "outcome": "Detected",
+        "rules": [
+          "GCP-IAM-001",
+          "GCP-LOG-001"
+        ],
+        "priority": "P1",
+        "time_to_detect_seconds": 38,
+        "log_latency_seconds": 33,
+        "score_factors": [
+          {
+            "factor": "Rule risk score",
+            "adjustment": 95,
+            "reason": "Base score from GCP-LOG-001"
+          },
+          {
+            "factor": "Confidence",
+            "adjustment": 5,
+            "reason": "High confidence detection"
+          },
+          {
+            "factor": "Privileged principal",
+            "adjustment": 10,
+            "reason": "Principal also has privilege findings: GCP-IAM-005, GCP-IAM-006"
+          },
+          {
+            "factor": "Multiple signals",
+            "adjustment": 10,
+            "reason": "16 different rules fired for this principal"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "time": "2026-12-12T06:59:12Z",
+          "event": "Attack started (Stratus Red Team detonation)"
+        },
+        {
+          "time": "2026-12-12T06:59:45Z",
+          "event": "Attack event visible in Cloud Logging (+33s)"
+        },
+        {
+          "time": "2026-12-12T06:59:50Z",
+          "event": "Alert raised by the pipeline: GCP-IAM-001, GCP-LOG-001 (time to detect 38s)"
+        }
+      ],
+      "timeline": [
+        {
+          "time": "2026-12-12T06:59:15Z",
+          "rule_id": "GCP-IAM-001",
+          "rule_name": "IAM Policy Modification",
+          "priority": "P1",
+          "what": "SetIamPolicy. Service: cloudresourcemanager.googleapis.com.",
+          "phase": "Attack"
+        },
+        {
+          "time": "2026-12-12T06:59:17Z",
+          "rule_id": "GCP-LOG-001",
+          "rule_name": "Audit Logging Reduced",
+          "priority": "P1",
+          "what": "SetIamPolicy. Service: cloudresourcemanager.googleapis.com. Audit logging removed: storage.googleapis.com:DATA_READ, storage.googleapis.com:DATA_WRITE.",
+          "phase": "Attack"
+        },
+        {
+          "time": "2026-12-12T06:59:37Z",
+          "rule_id": "GCP-IAM-001",
+          "rule_name": "IAM Policy Modification",
+          "priority": "P1",
+          "what": "SetIamPolicy. Service: cloudresourcemanager.googleapis.com.",
+          "phase": "Clean-up"
+        }
+      ],
+      "linked_alerts": [
+        {
+          "time": "2026-12-12T06:59:15Z",
+          "rule_id": "BEHAV-001",
+          "rule_name": "Administrative Activity Spike",
+          "priority": "P1",
+          "what": "Multiple security-sensitive IAM operations by one principal within a short time window."
+        },
+        {
+          "time": "2026-12-12T06:59:15Z",
+          "rule_id": "CORR-003",
+          "rule_name": "Repeated Sensitive Administrative Activity",
+          "priority": "P1",
+          "what": "The same principal performed at least three sensitive administrative actions within 15 minutes."
+        }
+      ],
+      "response": {
+        "containment": [
+          "Restore the removed audit-log types.",
+          "Treat the gap as an evidence gap: review every action by the principal around the change.",
+          "Check Cloud Storage for changes made while logging was reduced."
+        ],
+        "lab_actions": [
+          "Stratus Red Team's clean-up reverted the change straight after the attack.",
+          "The emulation runner deleted any leftover test service accounts.",
+          "Checked afterwards: no test accounts left and the project IAM policy back to the owner only."
+        ]
+      },
+      "lessons": {
+        "before_tuning": "GCP-IAM-001",
+        "after_tuning": "GCP-IAM-001, GCP-LOG-001",
+        "prevention": [
+          "Set audit-log configuration at the organisation or folder level, where project owners cannot remove it.",
+          "Keep GCP-LOG-001 at P1: a logging reduction is never routine."
+        ]
+      }
+    },
+    {
+      "id": "IR-EMU-06",
+      "title": "Permission enumeration: not detectable from audit logs",
+      "technique": "gcp.discovery.enumerate-permissions",
+      "technique_name": "Enumerate a service account's permissions",
+      "attack": "T1069.003 Cloud Groups",
+      "tactic": "Discovery",
+      "data_label": "EMULATED",
+      "status": "Closed: authorised attack emulation (benign true positive)",
+      "severity": "INFO",
+      "date": "2026-12-12",
+      "run": "baseline-2",
+      "summary": "A service account asked Google which permissions it holds (testIamPermissions). This call is never written to GCP audit logs, even with Data Access logs on, so no detection on audit logs can see it. The set-up the attacker needed was detected.",
+      "impact": "None directly; it maps out what a stolen identity can do next.",
+      "headline": null,
+      "detection": {
+        "outcome": "Not detectable: GCP does not log this call",
+        "set_up_detected_by": [
+          "GCP-IAM-002",
+          "GCP-IAM-004"
+        ],
+        "evidence_run": "baseline-2"
+      },
+      "milestones": [
+        {
+          "time": "2026-12-12T06:05:45Z",
+          "event": "Attack started (Stratus Red Team detonation)"
+        }
+      ],
+      "timeline": [
+        {
+          "time": "2026-12-12T06:04:30Z",
+          "rule_id": "GCP-IAM-004",
+          "rule_name": "Service Account Creation",
+          "priority": "P3",
+          "what": "google.iam.admin.v1.CreateServiceAccount. Service: iam.googleapis.com.",
+          "phase": "Set-up"
+        },
+        {
+          "time": "2026-12-12T06:04:45Z",
+          "rule_id": "GCP-IAM-002",
+          "rule_name": "Service Account Key Creation",
+          "priority": "P1",
+          "what": "google.iam.admin.v1.CreateServiceAccountKey. Service: iam.googleapis.com.",
+          "phase": "Set-up"
+        },
+        {
+          "time": "2026-12-12T06:04:48Z",
+          "rule_id": "GCP-IAM-001",
+          "rule_name": "IAM Policy Modification",
+          "priority": "P1",
+          "what": "SetIamPolicy. Service: cloudresourcemanager.googleapis.com.",
+          "phase": "Set-up"
+        },
+        {
+          "time": "2026-12-12T06:07:47Z",
+          "rule_id": "GCP-IAM-003",
+          "rule_name": "Service Account Key Deletion",
+          "priority": "P1",
+          "what": "google.iam.admin.v1.DeleteServiceAccountKey. Service: iam.googleapis.com.",
+          "phase": "Clean-up"
+        },
+        {
+          "time": "2026-12-12T06:07:50Z",
+          "rule_id": "GCP-IAM-001",
+          "rule_name": "IAM Policy Modification",
+          "priority": "P1",
+          "what": "SetIamPolicy. Service: cloudresourcemanager.googleapis.com.",
+          "phase": "Clean-up"
+        }
+      ],
+      "linked_alerts": [
+        {
+          "time": "2026-12-12T06:04:30Z",
+          "rule_id": "BEHAV-003",
+          "rule_name": "Unusual Service Account Administration",
+          "priority": "P1",
+          "what": "Service account creation followed by key creation by the same principal within a short time window."
+        },
+        {
+          "time": "2026-12-12T06:04:30Z",
+          "rule_id": "CORR-001",
+          "rule_name": "Service Account Creation Followed by Key Creation",
+          "priority": "P1",
+          "what": "A principal created a service account and then created 4 service account key(s) within 60 minutes."
+        },
+        {
+          "time": "2026-12-12T06:04:45Z",
+          "rule_id": "CORR-002",
+          "rule_name": "Service Account Key Creation Followed by IAM Policy Modification",
+          "priority": "P1",
+          "what": "A principal created a service account key and then modified IAM policies 30 time(s) within 60 minutes."
+        }
+      ],
+      "response": {
+        "containment": [
+          "Investigate the detected set-up: the new service account, its role grant and its key.",
+          "Treat the identity as compromised if the set-up was not approved."
+        ],
+        "lab_actions": [
+          "Stratus Red Team's clean-up reverted the change straight after the attack.",
+          "The emulation runner deleted any leftover test service accounts.",
+          "Checked afterwards: no test accounts left and the project IAM policy back to the owner only."
+        ]
+      },
+      "lessons": {
+        "before_tuning": "nothing (not logged)",
+        "after_tuning": "nothing (not logged)",
+        "prevention": [
+          "Detect the precursors instead: a new service account (GCP-IAM-004) and a key for it (GCP-IAM-002)."
+        ]
+      }
+    }
+  ]
+}
