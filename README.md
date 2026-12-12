@@ -1,5 +1,7 @@
 # GCP Cloud Threat Detection & Incident Response
 
+[![Tests and public data check](https://github.com/Rohith1402/GCP-Cloud-Threat-Detection-IR/actions/workflows/ci.yml/badge.svg)](https://github.com/Rohith1402/GCP-Cloud-Threat-Detection-IR/actions/workflows/ci.yml)
+
 A free, end-to-end Google Cloud threat detection and SOC project built in Python. It collects real GCP Admin Activity audit logs, runs rule-based, correlation and behaviour detections, enriches every alert with MITRE ATT&CK, prioritises alerts with explainable context scoring, tunes out authorised activity with expiring suppressions, simulates incident response, and publishes sanitised results to a public SOC dashboard.
 
 **Live dashboard:** https://cyber-soc.pages.dev/
@@ -16,7 +18,7 @@ A free, end-to-end Google Cloud threat detection and SOC project built in Python
 - **AI-assisted triage:** a local LLM (Ollama) writes clearly labelled, advisory triage notes for active P1/P2 alerts from sanitised, identity-free input, with prompt-injection defences and an output leak check.
 - **Real vs simulated:** every alert is labelled REAL, SIMULATED, SYNTHETIC or MIXED from its own evidence.
 - **Privacy:** the public site never shows emails, project IDs, resource names or raw logs; a leak check blocks publication otherwise.
-- **Tested:** a unit test suite plus an end-to-end test that runs a simulated attack through every pipeline stage.
+- **Tested:** 316 tests, including an end-to-end test that runs a simulated attack through every pipeline stage. GitHub Actions runs them on every push, together with a leak check of the published website data (synthetic test data only, no credentials).
 - **Free:** runs on free tiers with GCP billing disabled.
 
 ## Screenshots
