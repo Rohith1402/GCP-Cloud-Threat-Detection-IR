@@ -64,6 +64,61 @@ def client_type(user_agent):
     return "other"
 
 
+def member_summary(member):
+    """Type and domain of an IAM member, never the full identity.
+
+    "user:someone@gmail.com" -> ("user", "gmail.com")
+    "serviceAccount:x@p.iam.gserviceaccount.com" -> ("serviceAccount", "iam.gserviceaccount.com")
+    """
+
+    kind, _, identity = str(member or "").partition(":")
+    if not identity:
+        return kind or "unknown", None
+    domain = identity.rsplit("@", 1)[-1].lower() if "@" in identity else None
+    if domain and domain.endswith(".iam.gserviceaccount.com"):
+        domain = "iam.gserviceaccount.com"
+    elif domain and domain.endswith(".gserviceaccount.com"):
+        domain = "gserviceaccount.com"
+    return kind, domain
+
+
+def summarise_policy_change(payload):
+    """
+    What an IAM policy change did, without identities: role and member
+    type/domain for each binding change (serviceData.policyDelta), and the
+    audit-log settings after the change. Audit-config changes are NOT listed
+    in policyDelta, so the resulting auditConfigs are kept for comparison.
+    Returns None for events that are not policy changes.
+    """
+
+    service_data = payload.get("serviceData") or {}
+    delta = service_data.get("policyDelta") or {}
+    request = payload.get("request") or {}
+    response = payload.get("response") or {}
+    update_mask = str(request.get("updateMask") or "")
+
+    if not (delta or request.get("policy") or "auditConfigs" in response):
+        return None
+
+    bindings = []
+    for change in delta.get("bindingDeltas") or []:
+        kind, domain = member_summary(change.get("member"))
+        bindings.append({
+            "action": change.get("action"),
+            "role": change.get("role"),
+            "member_type": kind,
+            "member_domain": domain,
+        })
+
+    summary = {"binding_changes": bindings, "update_mask": update_mask or None}
+    if "auditconfigs" in update_mask.lower() or "auditConfigs" in response:
+        summary["audit_configs"] = sorted(
+            [config.get("service"), sorted(c.get("logType") for c in config.get("auditLogConfigs") or [])]
+            for config in response.get("auditConfigs") or []
+        )
+    return summary
+
+
 def entry_to_event(entry, log_type):
     """Convert a Cloud Logging entry to the project's event format."""
 
@@ -91,6 +146,7 @@ def entry_to_event(entry, log_type):
             request_metadata.get("callerSuppliedUserAgent")
         ),
         "source": SOURCE_LABEL,
+        "policy_change": summarise_policy_change(payload),
     }
 
 

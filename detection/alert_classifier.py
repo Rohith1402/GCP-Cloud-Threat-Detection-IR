@@ -4,6 +4,7 @@ from pathlib import Path
 from collections import Counter
 
 try:
+    from detection.emulation_labels import label_emulated, load_windows
     from detection.mitre_mapping import MITRE_MAPPINGS, mitre_fields
     from detection.risk_prioritisation import prioritise_alerts
     from detection.alert_tuning import (
@@ -13,6 +14,7 @@ try:
         load_tuning_rules,
     )
 except ImportError:  # Script run directly: python detection/<file>.py
+    from emulation_labels import label_emulated, load_windows
     from mitre_mapping import MITRE_MAPPINGS, mitre_fields
     from risk_prioritisation import prioritise_alerts
     from alert_tuning import (
@@ -43,6 +45,29 @@ CORRELATION_REPORT_FILE = (
 BEHAVIOUR_REPORT_FILE = (
     BASE_DIR / "reports" / "gcp_behaviour_alerts.json"
 )
+
+
+# Roles that give control over the project or let a principal act as, or
+# mint credentials for, other identities.
+PRIVILEGED_ROLES = {
+    "roles/owner",
+    "roles/editor",
+    "roles/resourcemanager.projectIamAdmin",
+    "roles/iam.securityAdmin",
+    "roles/iam.roleAdmin",
+    "roles/iam.serviceAccountAdmin",
+    "roles/iam.serviceAccountKeyAdmin",
+    "roles/iam.serviceAccountTokenCreator",
+    "roles/iam.serviceAccountUser",
+    "roles/iam.workloadIdentityUser",
+    "roles/logging.admin",
+    "roles/logging.configWriter",
+}
+
+# Members that are people or the public rather than workloads.
+HUMAN_MEMBER_TYPES = {"user", "group", "domain", "allUsers", "allAuthenticatedUsers"}
+
+V3_SET_IAM_POLICY = "google.cloud.resourcemanager.v3.projects.setiampolicy"
 
 
 DETECTION_RULES = {
@@ -119,6 +144,45 @@ DETECTION_RULES = {
             "Review effective permissions, principal, role assignment, "
             "permission combinations and change history. Determine "
             "whether the access is necessary and authorised."
+        )
+    },
+    "GCP-IAM-007": {
+        "name": "Privileged Role Granted",
+        "methods": [],
+        "event_types": [],
+        "categories": [],
+        "risk_score": 95,
+        "confidence": "HIGH",
+        "recommendation": (
+            "Confirm who granted the role, to which principal and why. "
+            "Owner, Editor and identity-admin roles give control of the "
+            "project; remove the binding if it was not approved."
+        )
+    },
+    "GCP-IAM-008": {
+        "name": "User or Group Granted Access",
+        "methods": [],
+        "event_types": [],
+        "categories": [],
+        "risk_score": 75,
+        "confidence": "HIGH",
+        "recommendation": (
+            "Confirm the account belongs to your organisation and the "
+            "access was requested. Outside or consumer accounts with "
+            "project access are a common persistence method."
+        )
+    },
+    "GCP-LOG-001": {
+        "name": "Audit Logging Reduced",
+        "methods": [],
+        "event_types": [],
+        "categories": [],
+        "risk_score": 95,
+        "confidence": "HIGH",
+        "recommendation": (
+            "Restore the removed audit-log types and find out who changed "
+            "them. Attackers disable logging to hide later activity; review "
+            "everything this principal did around the change."
         )
     },
     "GCP-SA-001": {
@@ -346,7 +410,92 @@ def _identify_service_account_failure(alert, source_file):
     return None, None
 
 
+def _identify_policy_change(alert, source_file):
+    """Specific rules from what an IAM policy change actually did."""
+
+    if source_file != "gcp_audit_logs":
+        return None, None
+
+    if alert.get("_audit_logging_reduced"):
+        return "GCP-LOG-001", DETECTION_RULES["GCP-LOG-001"]
+
+    change = alert.get("policy_change") or {}
+    added = [
+        b for b in change.get("binding_changes") or []
+        if str(b.get("action")).upper() == "ADD"
+    ]
+
+    if any(b.get("role") in PRIVILEGED_ROLES for b in added):
+        return "GCP-IAM-007", DETECTION_RULES["GCP-IAM-007"]
+
+    if any(b.get("member_type") in HUMAN_MEMBER_TYPES for b in added):
+        return "GCP-IAM-008", DETECTION_RULES["GCP-IAM-008"]
+
+    return None, None
+
+
+def annotate_policy_events(events):
+    """
+    Cross-event context for IAM policy changes, added before classification:
+
+    * _audit_logging_reduced: an audit-log type present after the previous
+      audit-config change is missing after this one (audit-config changes
+      are not listed in policyDelta, so states must be compared)
+    * _duplicate_policy_event: GCP writes a second, near-empty v3
+      Projects.SetIamPolicy entry next to each v1 SetIamPolicy entry; the
+      duplicate is not alerted on separately
+    """
+
+    def when(event):
+        return str(event.get("timestamp") or "")
+
+    ordered = sorted(
+        (e for e in events if isinstance(e, dict)),
+        key=when,
+    )
+    previous_audit = None
+    v1_times = []
+
+    for event in ordered:
+        method = str(event.get("method_name") or "").lower()
+        change = event.get("policy_change") or {}
+
+        if method == "setiampolicy" and change:
+            v1_times.append(when(event)[:19])
+
+        audit = change.get("audit_configs")
+        if audit is not None:
+            current = {(service, log_type) for service, types in audit for log_type in types}
+            if previous_audit is not None and previous_audit - current:
+                event["_audit_logging_reduced"] = True
+                event["_audit_logs_removed"] = sorted(
+                    f"{service}:{log_type}" for service, log_type in previous_audit - current
+                )
+            previous_audit = current
+
+    for event in ordered:
+        method = str(event.get("method_name") or "").lower()
+        if method == V3_SET_IAM_POLICY and not event.get("policy_change"):
+            stamp = when(event)[:19]
+            if any(abs(_seconds_between(stamp, other)) <= 2 for other in v1_times):
+                event["_duplicate_policy_event"] = True
+
+    return events
+
+
+def _seconds_between(first, second):
+    from datetime import datetime
+
+    try:
+        return (datetime.fromisoformat(first) - datetime.fromisoformat(second)).total_seconds()
+    except ValueError:
+        return 999
+
+
 def _identify_rule(alert, source_file):
+    if alert.get("_duplicate_policy_event"):
+        return None, None
+
     method = (
         alert.get("method_name")
         or alert.get("method")
@@ -357,6 +506,7 @@ def _identify_rule(alert, source_file):
     category = alert.get("category", "")
 
     for detector in (
+        _identify_policy_change,
         _identify_privilege_finding,
         _identify_privileged_role,
         _identify_service_account_failure
@@ -371,6 +521,38 @@ def _identify_rule(alert, source_file):
         event_type=event_type,
         category=category
     )
+
+
+def policy_change_evidence(alert):
+    """Role, member type/domain and audit-log changes; no identities."""
+
+    change = alert.get("policy_change") or {}
+    evidence = {
+        "binding_changes": [
+            {key: b.get(key) for key in ("action", "role", "member_type", "member_domain")}
+            for b in change.get("binding_changes") or []
+        ],
+    }
+    if alert.get("_audit_logs_removed"):
+        evidence["audit_logs_removed"] = alert["_audit_logs_removed"]
+    return evidence
+
+
+def describe_policy_change(alert, rule_id):
+    if rule_id == "GCP-LOG-001":
+        return f"Audit logging removed: {', '.join(alert.get('_audit_logs_removed') or [])}. "
+    added = [
+        b for b in (alert.get("policy_change") or {}).get("binding_changes") or []
+        if str(b.get("action")).upper() == "ADD"
+    ]
+    if rule_id in ("GCP-IAM-007", "GCP-IAM-008") and added:
+        parts = [
+            f"{b.get('role')} granted to a {b.get('member_type')}"
+            + (f" ({b.get('member_domain')})" if b.get("member_domain") else "")
+            for b in added
+        ]
+        return "; ".join(parts) + ". "
+    return ""
 
 
 def raw_event_data_source(alert):
@@ -435,7 +617,8 @@ def normalise_alert(alert, source_file):
         description = (
             f"GCP Cloud Audit event: {method_name or 'Unknown'}. "
             f"Service: {alert.get('service_name') or alert.get('service') or 'Unknown'}. "
-            "This event requires contextual review and is not "
+            + describe_policy_change(alert, rule_id)
+            + "This event requires contextual review and is not "
             "confirmation of malicious activity."
         )
         output_category = method_name or "GENERAL_GCP_ACTIVITY"
@@ -477,6 +660,10 @@ def normalise_alert(alert, source_file):
             ),
             "risky_permissions": sorted(
                 _extract_risky_permissions(alert)
+            ),
+            **(
+                {"policy_change": policy_change_evidence(alert)}
+                if is_gcp and alert.get("policy_change") else {}
             ),
             **(
                 {"data_source": raw_event_data_source(alert)}
@@ -792,6 +979,9 @@ def main():
 
             records = load_report_records(data)
 
+            if report_file.stem == "gcp_audit_logs":
+                records = annotate_policy_events(records)
+
             if not records:
                 print(
                     f"[WARNING] No usable alert records in: "
@@ -855,6 +1045,9 @@ def main():
     # Apply approved tuning rules and roll up covered raw events.
     tuning_rules = load_tuning_rules(TUNING_FILE)
     classified_alerts = apply_tuning(classified_alerts, tuning_rules)
+
+    # Alerts from authorised attack emulation: EMULATED, suppressed.
+    classified_alerts = label_emulated(classified_alerts, load_windows())
     detection_quality = build_quality_report(
         classified_alerts,
         tuning_rules,

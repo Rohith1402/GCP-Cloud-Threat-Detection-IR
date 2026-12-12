@@ -24,6 +24,7 @@
             <a href="#behaviour">◇ Behaviour Detection</a>
             <a href="#tuning">◈ Tuning &amp; Quality</a>
             <a href="#threats">◎ MITRE ATT&amp;CK</a>
+            <a href="#emulation">⚔ Attack Emulation</a>
         </nav>
 
         <div class="sidebar-bottom">
@@ -229,6 +230,34 @@
 
             <h4 class="section-label">Rules intentionally not mapped</h4>
             <ul class="unmapped-list" id="unmappedList"></ul>
+        </section>
+
+        <section class="panel emulation-panel" id="emulation">
+            <div class="panel-heading">
+                <div>
+                    <h3>Attack Emulation (Purple Team)</h3>
+                    <p>Real attack techniques run on purpose with Stratus Red Team in the lab project, then scored against the detections, before and after tuning. These results are EMULATED, not real incidents.</p>
+                </div>
+                <span class="live-label" id="emulationSummary">--</span>
+            </div>
+
+            <div class="emulation-stats" id="emulationStats"></div>
+
+            <div class="table-wrapper">
+                <table class="quality-table emulation-table">
+                    <thead>
+                        <tr>
+                            <th>Technique</th>
+                            <th>ATT&amp;CK</th>
+                            <th>Before tuning</th>
+                            <th>After tuning</th>
+                            <th>Time to detect</th>
+                        </tr>
+                    </thead>
+                    <tbody id="emulationTable"></tbody>
+                </table>
+            </div>
+            <p class="muted emulation-note">"Not logged": GCP does not write testIamPermissions calls to audit logs, so permission enumeration cannot be detected from them. Time to detect = delay until the event appears in Cloud Logging + one detection pipeline run.</p>
         </section>
 
         <footer>

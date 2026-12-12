@@ -66,8 +66,10 @@ class TestMappingCatalogue(unittest.TestCase):
             with self.subTest(rule=rule_id):
                 self.assertTrue(reason.strip())
 
-    def test_coverage_is_sixteen_of_twenty_rules(self):
-        self.assertEqual(len(MITRE_MAPPINGS), 16)
+    def test_coverage_is_nineteen_of_twenty_three_rules(self):
+        # 16 of 20 until Dec 2026, when attack emulation added GCP-IAM-007,
+        # GCP-IAM-008 and GCP-LOG-001.
+        self.assertEqual(len(MITRE_MAPPINGS), 19)
         self.assertEqual(len(UNMAPPED_RULES), 4)
 
     def test_behaviour_detector_agrees_with_mapping(self):
@@ -191,9 +193,9 @@ class TestCoverageMatrix(unittest.TestCase):
 
     def test_coverage_totals(self):
         self.assertEqual(self.coverage["covered_tactics"], 8)
-        self.assertEqual(self.coverage["mapped_rules"], 16)
-        self.assertEqual(self.coverage["total_rules"], 20)
-        self.assertEqual(self.coverage["unique_techniques"], 11)
+        self.assertEqual(self.coverage["mapped_rules"], 19)
+        self.assertEqual(self.coverage["total_rules"], 23)
+        self.assertEqual(self.coverage["unique_techniques"], 12)
 
     def test_gaps_are_reported_as_uncovered(self):
         for tactic in ("Reconnaissance", "Lateral Movement", "Exfiltration"):

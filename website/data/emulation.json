@@ -1,0 +1,160 @@
+{
+  "generated_at": "2026-12-12T14:26:10+00:00",
+  "data": "EMULATED - authorised Stratus Red Team attacks in the lab project",
+  "tool": "Stratus Red Team",
+  "summary": {
+    "techniques": 6,
+    "baseline_detected": 5,
+    "after_detected": 5,
+    "baseline_specific": 1,
+    "after_specific": 5,
+    "loggable": 5,
+    "not_logged": 1,
+    "mean_time_to_detect_seconds": 38
+  },
+  "results": [
+    {
+      "technique": "gcp.persistence.create-service-account-key",
+      "name": "Create a service-account key",
+      "tactic": "Persistence",
+      "attack": "T1098.001 Additional Cloud Credentials",
+      "baseline": {
+        "outcome": "detected",
+        "primary_rules": [
+          "GCP-IAM-002"
+        ],
+        "specific": true,
+        "best_priority": "P1"
+      },
+      "after": {
+        "outcome": "detected",
+        "primary_rules": [
+          "GCP-IAM-002"
+        ],
+        "specific": true,
+        "best_priority": "P1",
+        "log_latency_seconds": 28,
+        "time_to_detect_seconds": 33
+      }
+    },
+    {
+      "technique": "gcp.persistence.create-admin-service-account",
+      "name": "Create an admin service account",
+      "tactic": "Persistence, Privilege Escalation",
+      "attack": "T1098.003 Additional Cloud Roles",
+      "baseline": {
+        "outcome": "detected",
+        "primary_rules": [
+          "GCP-IAM-001",
+          "GCP-IAM-004"
+        ],
+        "specific": false,
+        "best_priority": "P1"
+      },
+      "after": {
+        "outcome": "detected",
+        "primary_rules": [
+          "GCP-IAM-004",
+          "GCP-IAM-007"
+        ],
+        "specific": true,
+        "best_priority": "P1",
+        "log_latency_seconds": 30,
+        "time_to_detect_seconds": 35
+      }
+    },
+    {
+      "technique": "gcp.persistence.invite-external-user",
+      "name": "Invite an external user to the project",
+      "tactic": "Persistence",
+      "attack": "T1098.003 Additional Cloud Roles",
+      "baseline": {
+        "outcome": "detected",
+        "primary_rules": [
+          "GCP-IAM-001"
+        ],
+        "specific": false,
+        "best_priority": "P1"
+      },
+      "after": {
+        "outcome": "detected",
+        "primary_rules": [
+          "GCP-IAM-007"
+        ],
+        "specific": true,
+        "best_priority": "P1",
+        "log_latency_seconds": 26,
+        "time_to_detect_seconds": 31
+      }
+    },
+    {
+      "technique": "gcp.persistence.backdoor-service-account-policy",
+      "name": "Backdoor a service account's IAM policy",
+      "tactic": "Persistence",
+      "attack": "T1098 Account Manipulation",
+      "baseline": {
+        "outcome": "detected",
+        "primary_rules": [
+          "GCP-IAM-001"
+        ],
+        "specific": false,
+        "best_priority": "P1"
+      },
+      "after": {
+        "outcome": "detected",
+        "primary_rules": [
+          "GCP-IAM-007"
+        ],
+        "specific": true,
+        "best_priority": "P1",
+        "log_latency_seconds": 48,
+        "time_to_detect_seconds": 53
+      }
+    },
+    {
+      "technique": "gcp.discovery.enumerate-permissions",
+      "name": "Enumerate a service account's permissions",
+      "tactic": "Discovery",
+      "attack": "T1069.003 Cloud Groups",
+      "baseline": {
+        "outcome": "missed_not_logged",
+        "primary_rules": [],
+        "specific": false,
+        "best_priority": null
+      },
+      "after": {
+        "outcome": "missed_not_logged",
+        "primary_rules": [],
+        "specific": false,
+        "best_priority": null,
+        "log_latency_seconds": null,
+        "time_to_detect_seconds": null
+      }
+    },
+    {
+      "technique": "gcp.defense-evasion.disable-audit-logs",
+      "name": "Disable Data Access audit logs",
+      "tactic": "Defense Evasion",
+      "attack": "T1562.008 Disable or Modify Cloud Logs",
+      "baseline": {
+        "outcome": "detected",
+        "primary_rules": [
+          "GCP-IAM-001"
+        ],
+        "specific": false,
+        "best_priority": "P1"
+      },
+      "after": {
+        "outcome": "detected",
+        "primary_rules": [
+          "GCP-IAM-001",
+          "GCP-LOG-001"
+        ],
+        "specific": true,
+        "best_priority": "P1",
+        "log_latency_seconds": 33,
+        "time_to_detect_seconds": 38
+      }
+    }
+  ]
+}

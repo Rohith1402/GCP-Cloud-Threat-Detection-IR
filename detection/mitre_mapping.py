@@ -55,6 +55,24 @@ MITRE_MAPPINGS = {
             "service-account impersonation."
         ),
     },
+    "GCP-IAM-007": {
+        "technique_id": "T1098.003",
+        "technique_name": "Additional Cloud Roles",
+        "tactics": ["Persistence", "Privilege Escalation"],
+        "rationale": "A role that controls the project or other identities was granted.",
+    },
+    "GCP-IAM-008": {
+        "technique_id": "T1098.003",
+        "technique_name": "Additional Cloud Roles",
+        "tactics": ["Persistence"],
+        "rationale": "A person's account (possibly outside the organisation) was given access.",
+    },
+    "GCP-LOG-001": {
+        "technique_id": "T1562.008",
+        "technique_name": "Impair Defenses: Disable or Modify Cloud Logs",
+        "tactics": ["Defense Evasion"],
+        "rationale": "Audit-log types were removed, hiding later activity.",
+    },
     "GCP-SA-001": {
         "technique_id": "T1110",
         "technique_name": "Brute Force",

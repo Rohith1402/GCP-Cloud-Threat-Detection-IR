@@ -10,15 +10,16 @@ A free, end-to-end Google Cloud threat detection and SOC project built in Python
 
 ## At a glance
 
-- **19 detection rules:** 11 rule-based GCP detections, 3 multi-event correlations, 5 behaviour rules (including 2 Discovery rules on real Data Access logs), plus generic triage of all other audit events.
-- **MITRE ATT&CK:** 16 of 20 rules mapped to 11 techniques across 8 of 14 Enterprise tactics. Unmapped rules and uncovered tactics are listed openly.
+- **22 detection rules:** 14 rule-based GCP detections, 3 multi-event correlations, 5 behaviour rules (including 2 Discovery rules on real Data Access logs), plus generic triage of all other audit events.
+- **MITRE ATT&CK:** 19 of 23 rules mapped to 12 techniques across 8 of 14 Enterprise tactics. Unmapped rules and uncovered tactics are listed openly.
 - **Prioritisation:** P1–P4 priority with a per-alert explanation of every score adjustment.
 - **Tuning:** analyst dispositions, expiring suppressions with justification, roll-up of duplicate evidence, and a per-rule noise report.
 - **Incident response:** lifecycle with persistence, analyst approval, simulation-only actions.
 - **AI-assisted triage:** a local LLM (Ollama) writes clearly labelled, advisory triage notes for active P1/P2 alerts from sanitised, identity-free input, with prompt-injection defences and an output leak check.
-- **Real vs simulated:** every alert is labelled REAL, SIMULATED, SYNTHETIC or MIXED from its own evidence.
+- **Attack emulation (purple team):** 6 real attack techniques run with Stratus Red Team in the lab project and scored against the detections. After tuning, 5 of 5 loggable attacks are identified by a specific rule (baseline: 1 of 5), with a mean time to detect of about 38 seconds. One technique is proven invisible to GCP audit logs.
+- **Real vs simulated:** every alert is labelled REAL, EMULATED, SIMULATED, SYNTHETIC or MIXED from its own evidence.
 - **Privacy:** the public site never shows emails, project IDs, resource names or raw logs; a leak check blocks publication otherwise.
-- **Tested:** 316 tests, including an end-to-end test that runs a simulated attack through every pipeline stage. GitHub Actions runs them on every push, together with a leak check of the published website data (synthetic test data only, no credentials).
+- **Tested:** 354 tests, including an end-to-end test that runs a simulated attack through every pipeline stage. GitHub Actions runs them on every push, together with a leak check of the published website data (synthetic test data only, no credentials).
 - **Free:** runs on free tiers with GCP billing disabled.
 
 ## Screenshots
@@ -32,6 +33,38 @@ A free, end-to-end Google Cloud threat detection and SOC project built in Python
 | ![Suppressed benign true positive with justification and expiry, roll-up and per-rule noise rates](docs/screenshots/tuning.png) | ![Behaviour rules BEHAV-001 to BEHAV-005 with triggered alert evidence](docs/screenshots/behaviour.png) |
 
 All screenshots show real pipeline output from the public site: identities are masked and real GCP data is labelled separately from synthetic training scenarios.
+
+## Attack emulation (purple team)
+
+Detections are only useful if they fire on real attacks. `emulation/` runs real attack techniques with [Stratus Red Team](https://github.com/DataDog/stratus-red-team) against the lab project (a free, billing-disabled project that holds nothing else), then scores what the pipeline caught.
+
+**Method**
+
+1. `python -m emulation.run_emulation --label <name>` warms up, detonates and cleans up each technique, then deletes any leftover `srt-` test accounts (it refuses to touch any other account). Stratus output is discarded, because one technique prints a private key.
+2. For each technique it polls Cloud Logging until the attack event appears (log latency), then runs the detection pipeline once.
+3. `emulation/score.py` decides per technique: **detected** (an alert raised on the attack event itself), **correlation only**, **missed**, or **not logged**. Time to detect = log latency + pipeline run.
+4. Alerts that fall inside a recorded run window are labelled **EMULATED**, suppressed with a justification (`EMU-AUTO`) and kept out of the live queue and incident response, so a test is never reported as a real incident.
+5. `python -m emulation.publish_scorecard` publishes a sanitised scorecard (`website/data/emulation.json`): outcomes, rule IDs and timings only, after the leak check.
+
+**Results** (baseline = rules before this phase; after = tuned rules)
+
+| Technique | ATT&CK | Baseline | After tuning | Time to detect |
+|---|---|---|---|---:|
+| Create service-account key | T1098.001 | GCP-IAM-002 | GCP-IAM-002 | 33 s |
+| Create admin service account | T1098.003 | GCP-IAM-001 (generic) | GCP-IAM-007 | 35 s |
+| Invite external user | T1098.003 | GCP-IAM-001 (generic) | GCP-IAM-007 | 31 s |
+| Backdoor service-account policy | T1098 | GCP-IAM-001 (generic) | GCP-IAM-007 | 53 s |
+| Disable audit logs | T1562.008 | GCP-IAM-001 (generic, wrong technique) | GCP-LOG-001 | 38 s |
+| Enumerate permissions | T1069.003 | not logged | not logged | - |
+
+**What the emulation found and fixed**
+
+- **Generic alerts:** 4 of 5 attacks only raised "IAM policy modified". The collector now keeps a sanitised summary of each policy change (role, member type, domain, audit-config state), and new rules name the attack: privileged role granted, user or group granted access, audit logging reduced.
+- **Wrong ATT&CK technique:** disabling audit logs was mapped to T1098.003. It is now GCP-LOG-001, T1562.008 (Defense Evasion). Audit-config changes are not in `policyDelta`, so they are found by comparing the audit config between events.
+- **Duplicate alerts:** one key creation produced 29 correlation alerts; correlations are now grouped per key and per service account. Near-empty duplicate log entries written by the v3 API are skipped.
+- **Telemetry gap:** `testIamPermissions` is never written to GCP audit logs, even with Data Access logs on, so permission enumeration cannot be detected from logs. This is reported as a gap, not hidden.
+
+Raw run files stay private in `reports/emulation/` (git-ignored).
 
 ## Architecture
 
@@ -85,6 +118,7 @@ python3 -m http.server 8000 --directory website  # preview the public site
 | 4 | Behaviour detection, MITRE enrichment and coverage matrix, risk prioritisation, alert tuning and detection quality, website integration, end-to-end testing |
 | 5 | AI-assisted triage with a local LLM: advisory, sanitised, injection-resistant, validated |
 | 5.1 | Discovery detection on real Data Access logs (BEHAV-004, BEHAV-005), MITRE coverage 7 → 8 tactics |
+| 6 | GitHub Actions CI; purple-team attack emulation with Stratus Red Team, IAM policy-change and audit-config detections (GCP-IAM-007, GCP-IAM-008, GCP-LOG-001), EMULATED labelling and a public scorecard |
 
 ## Design principles
 
@@ -434,6 +468,9 @@ The SOC classifier maps alerts to named detection rules with a risk score, confi
 | GCP-IAM-004 | Service-account creation | 40 | T1136.003 |
 | GCP-IAM-005 | Privileged IAM role assignment | 50 | T1098.003 |
 | GCP-IAM-006 | Sensitive IAM permission combination | 100 | T1548.005 |
+| GCP-IAM-007 | Privileged role granted (owner, editor, IAM/service-account/logging admin roles) | 95 | T1098.003 |
+| GCP-IAM-008 | User or group granted access | 75 | T1098.003 |
+| GCP-LOG-001 | Audit logging reduced or removed | 95 | T1562.008 |
 | GCP-SA-001 | Repeated service-account authentication failures | 60 | T1110 |
 | GCP-SCC-001 | Public storage bucket access | 100 | T1530 |
 | GCP-SCC-002 | Excessive IAM permissions | 90 | - |
@@ -499,7 +536,7 @@ Run against the project's real GCP Admin Activity events, BEHAV-002 fired once: 
 
 `detection/mitre_mapping.py` is the single source of truth for ATT&CK mappings. Every SOC alert (rule-based, correlation and behaviour) carries `mitre_technique_id`, `mitre_technique_name` and `mitre_tactics`.
 
-Coverage: **8 of 14 Enterprise tactics**, **16 of 20 rules** mapped, **11 unique techniques**.
+Coverage: **8 of 14 Enterprise tactics**, **19 of 23 rules** mapped, **12 unique techniques**.
 
 | Tactic | Techniques | Rules |
 |---|---|---|
@@ -507,9 +544,9 @@ Coverage: **8 of 14 Enterprise tactics**, **16 of 20 rules** mapped, **11 unique
 | TA0042 Resource Development | No coverage | - |
 | TA0001 Initial Access | T1190 Exploit Public-Facing Application | GCP-SCC-003 |
 | TA0002 Execution | No coverage | - |
-| TA0003 Persistence | T1098 Account Manipulation<br>T1098.001 Additional Cloud Credentials<br>T1098.003 Additional Cloud Roles<br>T1136.003 Create Account: Cloud Account | BEHAV-001, CORR-003, BEHAV-003, CORR-001, GCP-IAM-002, CORR-002, GCP-IAM-001, GCP-IAM-005, GCP-IAM-004 |
-| TA0004 Privilege Escalation | T1098 Account Manipulation<br>T1098.001 Additional Cloud Credentials<br>T1098.003 Additional Cloud Roles<br>T1548.005 Temporary Elevated Cloud Access | BEHAV-001, CORR-003, BEHAV-003, CORR-001, GCP-IAM-002, CORR-002, GCP-IAM-001, GCP-IAM-005, GCP-IAM-006 |
-| TA0005 Defense Evasion | T1548.005 Temporary Elevated Cloud Access | GCP-IAM-006 |
+| TA0003 Persistence | T1098 Account Manipulation<br>T1098.001 Additional Cloud Credentials<br>T1098.003 Additional Cloud Roles<br>T1136.003 Create Account: Cloud Account | BEHAV-001, CORR-003, BEHAV-003, CORR-001, GCP-IAM-002, CORR-002, GCP-IAM-001, GCP-IAM-005, GCP-IAM-007, GCP-IAM-008, GCP-IAM-004 |
+| TA0004 Privilege Escalation | T1098 Account Manipulation<br>T1098.001 Additional Cloud Credentials<br>T1098.003 Additional Cloud Roles<br>T1548.005 Temporary Elevated Cloud Access | BEHAV-001, CORR-003, BEHAV-003, CORR-001, GCP-IAM-002, CORR-002, GCP-IAM-001, GCP-IAM-005, GCP-IAM-007, GCP-IAM-006 |
+| TA0005 Defense Evasion | T1548.005 Temporary Elevated Cloud Access<br>T1562.008 Impair Defenses: Disable or Modify Cloud Logs | GCP-IAM-006, GCP-LOG-001 |
 | TA0006 Credential Access | T1110 Brute Force | GCP-SA-001 |
 | TA0007 Discovery | T1069.003 Permission Groups Discovery: Cloud Groups<br>T1087.004 Account Discovery: Cloud Account | BEHAV-005, BEHAV-004 |
 | TA0008 Lateral Movement | No coverage | - |

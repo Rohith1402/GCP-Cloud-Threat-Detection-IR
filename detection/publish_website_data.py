@@ -223,7 +223,7 @@ def raw_event_labels(alerts):
 
 def data_label(alert, raw_labels=None):
     """
-    Label an alert REAL, SIMULATED, SYNTHETIC or MIXED.
+    Label an alert REAL, SIMULATED, SYNTHETIC, EMULATED or MIXED.
 
     Event-based alerts are labelled from their own evidence, so a
     simulated event is never published as REAL. Other modules use
@@ -233,6 +233,11 @@ def data_label(alert, raw_labels=None):
     evidence = alert.get("evidence")
     evidence = evidence if isinstance(evidence, dict) else {}
     module = alert.get("source_module")
+
+    # Set by detection/emulation_labels.py for alerts from authorised attack
+    # emulation: never let a correlation's raw-event labels turn it into REAL.
+    if evidence.get("data_source") == "EMULATED":
+        return "EMULATED"
 
     if module in ("gcp_behaviour_alerts", "gcp_audit_logs"):
         if evidence.get("data_source"):

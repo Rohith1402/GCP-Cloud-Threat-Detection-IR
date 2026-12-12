@@ -875,3 +875,41 @@ footer {
         font-size: 25px;
     }
 }
+
+/* Attack emulation (purple team) */
+.emulated-tag {
+    color: #f59e0b;
+    background: rgba(245, 158, 11, 0.14);
+}
+
+.emulation-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.emulation-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+}
+
+.emulation-stat strong {
+    font-size: 1.35rem;
+}
+
+.emulation-rules {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.75rem;
+    opacity: 0.75;
+}
+
+.emulation-note {
+    margin-top: 12px;
+    font-size: 0.8rem;
+}

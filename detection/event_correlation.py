@@ -335,34 +335,32 @@ def detect_account_creation_then_key(events):
         if is_service_account_key_creation(event)
     ]
 
+    # One correlation per service-account creation, grouping its later keys.
     for creation in creations:
-        for key_creation in key_creations:
+        keys = [
+            key_creation for key_creation in key_creations
+            if same_principal(creation, key_creation)
+            and within_window(creation, key_creation, SEQUENCE_WINDOW_MINUTES)
+        ]
 
-            if not same_principal(creation, key_creation):
-                continue
+        if not keys:
+            continue
 
-            if not within_window(
-                creation,
-                key_creation,
-                SEQUENCE_WINDOW_MINUTES
-            ):
-                continue
-
-            correlations.append(
-                build_correlation(
-                    rule_id="CORR-001",
-                    rule_name=(
-                        "Service Account Creation Followed by Key Creation"
-                    ),
-                    description=(
-                        "A principal created a service account and "
-                        "subsequently created a service account key "
-                        "within 60 minutes."
-                    ),
-                    events=[creation, key_creation],
-                    risk_score=85
-                )
+        correlations.append(
+            build_correlation(
+                rule_id="CORR-001",
+                rule_name=(
+                    "Service Account Creation Followed by Key Creation"
+                ),
+                description=(
+                    "A principal created a service account and "
+                    f"then created {len(keys)} service account key(s) "
+                    "within 60 minutes."
+                ),
+                events=[creation, *keys],
+                risk_score=85
             )
+        )
 
     return correlations
 
@@ -387,35 +385,35 @@ def detect_key_creation_then_iam_change(events):
         if is_iam_policy_modification(event)
     ]
 
+    # One correlation per key creation, grouping every later policy change
+    # in the window. (Pairing each key with each change produced one alert
+    # per pair: a real emulation run raised 29 duplicate alerts.)
     for key_creation in key_creations:
-        for policy_change in policy_changes:
+        followers = [
+            policy_change for policy_change in policy_changes
+            if same_principal(key_creation, policy_change)
+            and within_window(key_creation, policy_change, SEQUENCE_WINDOW_MINUTES)
+        ]
 
-            if not same_principal(key_creation, policy_change):
-                continue
+        if not followers:
+            continue
 
-            if not within_window(
-                key_creation,
-                policy_change,
-                SEQUENCE_WINDOW_MINUTES
-            ):
-                continue
-
-            correlations.append(
-                build_correlation(
-                    rule_id="CORR-002",
-                    rule_name=(
-                        "Service Account Key Creation Followed by "
-                        "IAM Policy Modification"
-                    ),
-                    description=(
-                        "A principal created a service account key "
-                        "and subsequently modified an IAM policy "
-                        "within 60 minutes."
-                    ),
-                    events=[key_creation, policy_change],
-                    risk_score=95
-                )
+        correlations.append(
+            build_correlation(
+                rule_id="CORR-002",
+                rule_name=(
+                    "Service Account Key Creation Followed by "
+                    "IAM Policy Modification"
+                ),
+                description=(
+                    "A principal created a service account key "
+                    f"and then modified IAM policies {len(followers)} "
+                    "time(s) within 60 minutes."
+                ),
+                events=[key_creation, *followers],
+                risk_score=95
             )
+        )
 
     return correlations
 

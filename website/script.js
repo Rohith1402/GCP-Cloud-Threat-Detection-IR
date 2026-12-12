@@ -1,6 +1,7 @@
 // Detection results published by the Python pipeline
 // (detection/publish_website_data.py). Already sanitised.
 const DATA_URL = "data/soc_alerts.json";
+const EMULATION_URL = "data/emulation.json";
 
 // Live GCP audit feed (Google Apps Script). Used only to show that the
 // live collection is connected; detection happens in the Python pipeline.
@@ -42,7 +43,8 @@ const DATA_LABEL_CLASSES = {
     REAL: "real-tag",
     SYNTHETIC: "synthetic-tag",
     SIMULATED: "synthetic-tag",
-    MIXED: "mixed-tag"
+    MIXED: "mixed-tag",
+    EMULATED: "emulated-tag"
 };
 
 let severityChart = null;
@@ -149,7 +151,7 @@ function updateMonitoringStatus() {
     const items = [
         ["Detection Pipeline", socData ? "Published " + formatTime(socData.generated_at) : "Unavailable"],
         ["Rules Triggered", socData ? String(rules) : "-"],
-        ["Real GCP / Synthetic Alerts", socData ? `${labels.REAL || 0} / ${(labels.SYNTHETIC || 0) + (labels.SIMULATED || 0)}` : "-"],
+        ["Real / Emulated / Synthetic", socData ? `${labels.REAL || 0} / ${labels.EMULATED || 0} / ${(labels.SYNTHETIC || 0) + (labels.SIMULATED || 0)}` : "-"],
         ["AI Triage Notes", socData ? `${socData.summary.ai_triaged_alerts || 0} of P1/P2 active` : "-"],
         ["Live GCP Audit Feed", liveFeed.status],
         ["Live Feed Refresh", liveFeed.updatedAt ? formatTime(liveFeed.updatedAt) : "-"]
@@ -374,12 +376,30 @@ function renderTuning(data) {
     rolledUpList.replaceChildren();
     qualityTable.replaceChildren();
 
-    const suppressed = data.alerts.filter(alert => alert.status === "SUPPRESSED");
+    const allSuppressed = data.alerts.filter(alert => alert.status === "SUPPRESSED");
     const rolledUp = data.alerts.filter(alert => alert.status === "ROLLED_UP");
+    // Alerts from authorised attack emulation are suppressed automatically;
+    // they are summarised in one line here and shown in the emulation panel.
+    const emulated = allSuppressed.filter(alert => alert.data_label === "EMULATED");
+    const suppressed = allSuppressed.filter(alert => alert.data_label !== "EMULATED");
 
-    summary.textContent = `${suppressed.length} SUPPRESSED · ${rolledUp.length} ROLLED UP`;
+    summary.textContent = `${allSuppressed.length} SUPPRESSED · ${rolledUp.length} ROLLED UP`;
 
-    if (!suppressed.length) {
+    if (emulated.length) {
+        const note = el("article", "tuning-card");
+        const header = el("div", "tuning-header");
+        header.append(
+            el("span", "rule-id", "EMU-AUTO"),
+            el("span", null, `${emulated.length} alerts from authorised attack emulation`),
+            badge("EMULATED", "emulated-tag")
+        );
+        note.append(header, el("p", "recommendation",
+            "Raised by Stratus Red Team attacks run on purpose in the lab project. They are labelled EMULATED, " +
+            "suppressed automatically with that justification, and kept out of the live queue. See Attack Emulation below."));
+        suppressedList.appendChild(note);
+    }
+
+    if (!allSuppressed.length) {
         suppressedList.appendChild(el("p", "empty-state", "No suppressed alerts."));
     }
 
@@ -565,6 +585,79 @@ function renderLiveTable(events, message) {
         });
 }
 
+// ---------- Attack emulation (purple team) ----------
+
+const OUTCOME_LABELS = {
+    detected: ["Detected", "low-tag"],
+    correlation_only: ["Correlation only", "medium-tag"],
+    missed: ["Missed", "critical-tag"],
+    missed_not_logged: ["Not logged", "critical-tag"]
+};
+
+function outcomeCell(result) {
+    const cell = el("td");
+    if (!result) {
+        cell.textContent = "-";
+        return cell;
+    }
+    const [text, cls] = OUTCOME_LABELS[result.outcome] || [result.outcome, "synthetic-tag"];
+    cell.appendChild(badge(text, cls));
+    if (result.primary_rules && result.primary_rules.length) {
+        cell.appendChild(el("span", "mono emulation-rules", result.primary_rules.join(", ")));
+    }
+    return cell;
+}
+
+function renderEmulation(data) {
+    const table = document.getElementById("emulationTable");
+    const summary = document.getElementById("emulationSummary");
+    const stats = document.getElementById("emulationStats");
+    if (!table || !summary || !stats) return;
+
+    table.replaceChildren();
+    stats.replaceChildren();
+
+    if (!data || !Array.isArray(data.results)) {
+        summary.textContent = "UNAVAILABLE";
+        return;
+    }
+
+    const s = data.summary;
+    summary.textContent = `${s.after_detected}/${s.techniques} DETECTED`;
+
+    [
+        [`${s.baseline_specific} → ${s.after_specific} of ${s.loggable}`, "attacks named by a specific rule (before → after tuning)"],
+        [`${s.after_detected} of ${s.techniques}`, "techniques detected at P1"],
+        [s.mean_time_to_detect_seconds != null ? `${s.mean_time_to_detect_seconds}s` : "-", "mean time to detect (log delay + pipeline)"],
+        [`${s.not_logged}`, "telemetry gap: not written to audit logs"]
+    ].forEach(([value, label]) => {
+        const tile = el("div", "emulation-stat");
+        tile.append(el("strong", null, value), el("span", "muted", label));
+        stats.appendChild(tile);
+    });
+
+    data.results.forEach(item => {
+        const row = el("tr");
+        const name = el("td");
+        name.append(el("span", null, item.name), el("span", "mono emulation-rules", item.technique));
+        const ttd = item.after && item.after.time_to_detect_seconds != null ? `${item.after.time_to_detect_seconds}s` : "-";
+        row.append(
+            name,
+            el("td", "mono", item.attack),
+            outcomeCell(item.baseline),
+            outcomeCell(item.after),
+            el("td", null, ttd)
+        );
+        table.appendChild(row);
+    });
+}
+
+async function loadEmulation() {
+    const response = await fetch(EMULATION_URL + "?_=" + Date.now(), { cache: "no-store" });
+    if (!response.ok) throw new Error("Emulation data request failed: " + response.status);
+    return response.json();
+}
+
 // ---------- Data loading ----------
 
 async function loadSocData() {
@@ -653,11 +746,16 @@ async function refreshDashboard() {
         renderBehaviourAlerts(socData);
         renderCoverage(socData);
         renderTuning(socData);
+        loadEmulation().then(renderEmulation).catch(error => {
+            console.error("Emulation data unavailable:", error);
+            renderEmulation(null);
+        });
 
         setNotice(
             "PIPELINE RESULTS",
             `Detections from the Python pipeline, published ${formatTime(socData.generated_at)}. ` +
-            "REAL = this project's GCP data. SYNTHETIC = labelled training scenarios. Identities are masked."
+            "REAL = this project's GCP data. EMULATED = authorised attack emulation in the lab project. " +
+            "SYNTHETIC = labelled training scenarios. Identities are masked."
         );
     } catch (error) {
         console.error("Detection data refresh failed:", error);
