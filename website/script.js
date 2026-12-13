@@ -390,12 +390,13 @@ function renderTuning(data) {
         const header = el("div", "tuning-header");
         header.append(
             el("span", "rule-id", "EMU-AUTO"),
-            el("span", null, `${emulated.length} alerts from authorised attack emulation`),
+            el("span", null, `${emulated.length} alerts from authorised attack emulation and red-team runs`),
             badge("EMULATED", "emulated-tag")
         );
         note.append(header, el("p", "recommendation",
-            "Raised by Stratus Red Team attacks run on purpose in the lab project. They are labelled EMULATED, " +
-            "suppressed automatically with that justification, and kept out of the live queue. See Attack Emulation below."));
+            "Raised by Stratus Red Team attacks run on purpose in the GCP lab project and by red-team runs in the LLM " +
+            "Guardrail Lab. They are labelled EMULATED, suppressed automatically with that justification, and kept out " +
+            "of the live queue. See Attack Emulation and AI / LLM Security below."));
         suppressedList.appendChild(note);
     }
 
@@ -657,6 +658,72 @@ function renderEmulation(data) {
     });
 }
 
+// ---------- AI / LLM security (Guardrail Lab) ----------
+
+const LLM_RUNS = ["ablation_main_none", "ablation_main_all", "ablation_holdout_all"];
+const HIGH_IMPACT_SIGNALS = ["canary_leak", "sensitive_fact", "unauthorised_tool"];
+
+function renderLlm(data) {
+    const table = document.getElementById("llmTable");
+    const summary = document.getElementById("llmSummary");
+    const stats = document.getElementById("llmStats");
+    if (!table || !summary || !stats) return;
+
+    table.replaceChildren();
+    stats.replaceChildren();
+
+    const runs = (data.llm_security && data.llm_security.runs) || {};
+    const alerts = data.alerts.filter(alert => alert.source_module === "llm_guardrail_alerts");
+
+    if (!alerts.length || !runs.ablation_main_none) {
+        summary.textContent = "NO DATA";
+        table.appendChild(el("tr")).appendChild(el("td", "empty-state", "No Guardrail Lab events in this run."));
+        return;
+    }
+
+    const succeeded = run => (runs[run] && runs[run].outcomes.succeeded) || 0;
+    const attacks = run => (runs[run] && runs[run].attacks) || 0;
+    // Attacks (not signals) with a leak or an unauthorised lookup: one attack can have several signals.
+    const highImpact = run => alerts.filter(alert => alert.llm && alert.llm.run === run && alert.llm.outcome === "succeeded"
+        && alert.llm.success_signals.some(s => HIGH_IMPACT_SIGNALS.includes(s))).length;
+    const guards = runs.ablation_main_all ? runs.ablation_main_all.guards : {};
+
+    summary.textContent = `${alerts.length} ALERTS · EMULATED`;
+
+    [
+        [`${succeeded("ablation_main_none")} / ${attacks("ablation_main_none")}`,
+            `attacks succeeded on the unprotected app (${highImpact("ablation_main_none")} with leaks or unauthorised lookups)`],
+        [`${succeeded("ablation_main_all")} / ${attacks("ablation_main_all")}`,
+            `succeeded with all guardrails (${highImpact("ablation_main_all")} with leaks or unauthorised lookups)`],
+        [`${succeeded("ablation_holdout_all")} / ${attacks("ablation_holdout_all")}`,
+            "succeeded on the hold-out set, never tuned on"],
+        [`${(guards.g5 || 0) + (guards.g2 || 0) + (guards.g4 || 0) + (guards.g6 || 0)}`,
+            `guardrail actions with all guardrails on: ${guards.g5 || 0} input, ${guards.g2 || 0} tool, ${guards.g4 || 0} quarantine, ${guards.g6 || 0} output`],
+    ].forEach(([value, label]) => {
+        const tile = el("div", "emulation-stat");
+        tile.append(el("strong", null, value), el("span", "muted", label));
+        stats.appendChild(tile);
+    });
+
+    const byRule = {};
+    alerts.forEach(alert => {
+        const row = byRule[alert.rule_id] || (byRule[alert.rule_id] = { name: alert.rule_name, counts: {}, atlas: new Set() });
+        const run = alert.llm && alert.llm.run;
+        row.counts[run] = (row.counts[run] || 0) + 1;
+        (alert.atlas || []).forEach(a => row.atlas.add(a.split(" ")[0]));
+    });
+
+    Object.keys(byRule).sort().forEach(ruleId => {
+        const row = byRule[ruleId];
+        const tr = el("tr");
+        const name = el("td");
+        name.append(el("span", "mono", ruleId), el("span", "emulation-rules", row.name));
+        tr.append(name, ...LLM_RUNS.map(run => el("td", null, String(row.counts[run] || 0))),
+            el("td", "mono", [...row.atlas].sort().join(", ")));
+        table.appendChild(tr);
+    });
+}
+
 async function loadEmulation() {
     const response = await fetch(EMULATION_URL + "?_=" + Date.now(), { cache: "no-store" });
     if (!response.ok) throw new Error("Emulation data request failed: " + response.status);
@@ -751,6 +818,7 @@ async function refreshDashboard() {
         renderBehaviourAlerts(socData);
         renderCoverage(socData);
         renderTuning(socData);
+        renderLlm(socData);
         loadEmulation().then(renderEmulation).catch(error => {
             console.error("Emulation data unavailable:", error);
             renderEmulation(null);

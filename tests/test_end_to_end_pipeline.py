@@ -144,6 +144,7 @@ class TestEndToEndPipeline(unittest.TestCase):
         with mock.patch.object(alert_classifier, "REPORT_FILES", [audit_file]), \
                 mock.patch.object(alert_classifier, "OUTPUT_FILE", consolidated_file), \
                 mock.patch.object(alert_classifier, "BEHAVIOUR_REPORT_FILE", behaviour_file), \
+                mock.patch.object(alert_classifier, "LLM_REPORT_FILE", behaviour_file.parent / "no_llm_alerts.json"), \
                 mock.patch.object(alert_classifier, "TUNING_FILE", tuning_file), \
                 mock.patch.object(
                     alert_classifier,
@@ -163,7 +164,8 @@ class TestEndToEndPipeline(unittest.TestCase):
         # Stage 5: sanitised website data.
         tuning = json.loads(tuning_file.read_text(encoding="utf-8"))["rules"]
 
-        with mock.patch.object(publish_website_data, "load_tuning_rules", return_value=tuning):
+        with mock.patch.object(publish_website_data, "load_tuning_rules", return_value=tuning), \
+                mock.patch.object(publish_website_data, "load_llm_runs", return_value={}):
             publish_website_data.main(consolidated_file, website_file)
 
         cls.website_text = website_file.read_text(encoding="utf-8")

@@ -84,6 +84,7 @@ for module in iam_misconfiguration iam_privilege_escalation audit_log_monitor se
 done
 run "event correlation"    "$PY" detection/event_correlation.py
 run "behaviour detection"  "$PY" detection/behaviour_alert_integration.py
+run "LLM guardrail alerts" "$PY" detection/llm_guardrail_alerts.py
 run "alert classifier"     "$PY" detection/alert_classifier.py
 run "incident response"    "$PY" detection/incident_response.py
 

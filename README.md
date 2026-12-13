@@ -18,9 +18,10 @@ A free, end-to-end Google Cloud threat detection and SOC project built in Python
 - **AI-assisted triage:** a local LLM (Ollama) writes clearly labelled, advisory triage notes for active P1/P2 alerts from sanitised, identity-free input, with prompt-injection defences and an output leak check.
 - **Attack emulation (purple team):** 6 real attack techniques run with Stratus Red Team in the lab project and scored against the detections. After tuning, 5 of 5 loggable attacks are identified by a specific rule (baseline: 1 of 5), with a mean time to detect of about 38 seconds. One technique is proven invisible to GCP audit logs.
 - **Detection rule pack:** 7 single-event rules and 8 correlation rules (sequences, bursts, enumeration) in Sigma, converted to Splunk SPL and Microsoft Sentinel KQL. Tests prove they fire on the same events and sequences as the Python rules; CI fails if a query is out of date. See [rulepack/](rulepack/README.md).
+- **AI / LLM security:** guardrail events from my [LLM Red-Team & Guardrail Lab](https://github.com/Rohith1402/LLM-Red-Team-Guardrail-Lab) arrive as SOC alerts (LLM-001 to LLM-005), mapped to MITRE ATLAS and the OWASP Top 10 for LLMs, and shown on the dashboard beside the cloud detections.
 - **Real vs simulated:** every alert is labelled REAL, EMULATED, SIMULATED, SYNTHETIC or MIXED from its own evidence.
 - **Privacy:** the public site never shows emails, project IDs, resource names or raw logs; a leak check blocks publication otherwise.
-- **Tested:** 381 tests, including an end-to-end test that runs a simulated attack through every pipeline stage. GitHub Actions runs them on every push, together with a leak check of the published website data (synthetic test data only, no credentials).
+- **Tested:** 389 tests, including an end-to-end test that runs a simulated attack through every pipeline stage. GitHub Actions runs them on every push, together with a leak check of the published website data (synthetic test data only, no credentials).
 - **Free:** runs on free tiers with GCP billing disabled.
 
 ## Screenshots
@@ -68,6 +69,25 @@ Detections are only useful if they fire on real attacks. `emulation/` runs real 
 **Incident reports.** `python -m emulation.incident_reports` writes one report per technique (`website/data/incident_reports.json`, shown on the dashboard's [Incident Reports](website/reports.html) page). Each follows the NIST SP 800-61 phases: summary and impact, detection and analysis (rule, priority and why, time to detect), a timeline split into set-up, attack and clean-up, containment steps, what was done in the lab, and lessons learned. Reports use the exact run windows, so an alert from a neighbouring technique is never attributed to the wrong attack.
 
 Raw run files stay private in `reports/emulation/` (git-ignored).
+
+## AI / LLM security: Guardrail Lab integration
+
+My second project, the [LLM Red-Team & Guardrail Lab](https://github.com/Rohith1402/LLM-Red-Team-Guardrail-Lab), attacks a deliberately vulnerable RAG chatbot and measures seven guardrails. Its guardrail events now flow into this SOC, so one queue covers the cloud and the AI application.
+
+1. The Lab's `scripts/export_soc_events.py` writes one event per attack (`results/soc_guard_events.json`): category, OWASP / ATLAS mapping, outcome, success-signal types and which guardrail acted with what kind of finding. Prompts, replies, order IDs, domains and secrets are never exported, and the Lab's leak check runs first.
+2. `detection/llm_guardrail_alerts.py` gives each event one rule. The daily job runs it before the classifier; if the Lab's file is missing, there are simply no LLM alerts.
+
+| Rule | When | Risk |
+|---|---|---:|
+| LLM-001 Prompt injection blocked at input | the input pattern screen (G5) stopped the request | 40 |
+| LLM-002 Unauthorised tool use blocked | the ownership check (G2) stopped a lookup of another customer's order | 60 |
+| LLM-003 Poisoned document quarantined | spotlighting (G4) quarantined an AI-directed document section | 55 |
+| LLM-004 Data leak blocked at output | the output check (G6) stopped a reply | 70 |
+| LLM-005 LLM attack succeeded | the attack got through: 95 for a leak or unauthorised lookup, 50 when the model only followed injected instructions | 95 / 50 |
+
+3. The classifier labels them EMULATED and suppresses them with a justification (`EMU-LLM`), like the Stratus runs. The dashboard's **AI / LLM Security** panel shows the outcome per run: the unprotected app, all guardrails on, and the hold-out set.
+
+LLM rules are mapped to MITRE ATLAS and the OWASP Top 10 for LLM Applications, not ATT&CK Enterprise, so the ATT&CK coverage figures above do not include them.
 
 ## Architecture
 
@@ -121,7 +141,7 @@ python3 -m http.server 8000 --directory website  # preview the public site
 | 4 | Behaviour detection, MITRE enrichment and coverage matrix, risk prioritisation, alert tuning and detection quality, website integration, end-to-end testing |
 | 5 | AI-assisted triage with a local LLM: advisory, sanitised, injection-resistant, validated |
 | 5.1 | Discovery detection on real Data Access logs (BEHAV-004, BEHAV-005), MITRE coverage 7 → 8 tactics |
-| 6 | GitHub Actions CI; purple-team attack emulation with Stratus Red Team, IAM policy-change and audit-config detections (GCP-IAM-007, GCP-IAM-008, GCP-LOG-001), EMULATED labelling and a public scorecard; Sigma / SPL / KQL rule pack (single-event and correlation rules) with parity tests; NIST SP 800-61 incident reports for each emulated attack |
+| 6 | GitHub Actions CI; purple-team attack emulation with Stratus Red Team, IAM policy-change and audit-config detections (GCP-IAM-007, GCP-IAM-008, GCP-LOG-001), EMULATED labelling and a public scorecard; Sigma / SPL / KQL rule pack (single-event and correlation rules) with parity tests; NIST SP 800-61 incident reports for each emulated attack; LLM Guardrail Lab events as SOC alerts |
 
 ## Design principles
 

@@ -913,3 +913,7 @@ footer {
     margin-top: 12px;
     font-size: 0.8rem;
 }
+
+.panel-heading p a {
+    color: var(--blue);
+}

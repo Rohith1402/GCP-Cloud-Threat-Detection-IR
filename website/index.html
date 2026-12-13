@@ -26,6 +26,7 @@
             <a href="#threats">◎ MITRE ATT&amp;CK</a>
             <a href="#emulation">⚔ Attack Emulation</a>
             <a href="reports.html">▤ Incident Reports</a>
+            <a href="#llm">◆ AI / LLM Security</a>
         </nav>
 
         <div class="sidebar-bottom">
@@ -260,6 +261,34 @@
             </div>
             <p class="muted emulation-note">"Not detectable": GCP never writes testIamPermissions calls to audit logs, so permission enumeration itself cannot be seen. The set-up it needs (a new service account and a key for it) was detected in the run where it was logged. Time to detect = delay until the event appears in Cloud Logging + one detection pipeline run.</p>
             <p class="emulation-note"><a href="reports.html">Read the incident report for each attack →</a></p>
+        </section>
+
+        <section class="panel emulation-panel" id="llm">
+            <div class="panel-heading">
+                <div>
+                    <h3>AI / LLM Security (Guardrail Lab)</h3>
+                    <p>Guardrail events from my <a href="https://llm-guardrail-lab.pages.dev" target="_blank" rel="noopener">LLM Red-Team &amp; Guardrail Lab</a>, fed into this SOC as alerts. Authorised red-team runs against a deliberately vulnerable demo chatbot (fictional company, fake secrets): labelled EMULATED and suppressed, never live incidents.</p>
+                </div>
+                <span class="live-label" id="llmSummary">--</span>
+            </div>
+
+            <div class="emulation-stats" id="llmStats"></div>
+
+            <div class="table-wrapper">
+                <table class="quality-table emulation-table">
+                    <thead>
+                        <tr>
+                            <th>Rule</th>
+                            <th>Unprotected app</th>
+                            <th>All guardrails</th>
+                            <th>All guardrails, hold-out</th>
+                            <th>MITRE ATLAS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="llmTable"></tbody>
+                </table>
+            </div>
+            <p class="muted emulation-note">One alert per attack: a guardrail acted (LLM-001 to 004) or the attack got through (LLM-005). Attacks the model refused without a guardrail acting raise no alert. Mapped to MITRE ATLAS and the OWASP Top 10 for LLM Applications, not ATT&amp;CK, so they do not change the ATT&amp;CK coverage above. Only outcomes and finding types are shared: no prompts, replies or secrets.</p>
         </section>
 
         <footer>

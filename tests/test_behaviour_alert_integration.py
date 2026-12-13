@@ -378,6 +378,7 @@ class TestBehaviourAlertsInSocPipeline(unittest.TestCase):
             with mock.patch.object(alert_classifier, "REPORT_FILES", []), \
                     mock.patch.object(alert_classifier, "OUTPUT_FILE", output_file), \
                     mock.patch.object(alert_classifier, "BEHAVIOUR_REPORT_FILE", behaviour_file), \
+                    mock.patch.object(alert_classifier, "LLM_REPORT_FILE", behaviour_file.parent / "no_llm_alerts.json"), \
                     mock.patch.object(
                         alert_classifier, "load_correlation_records",
                         return_value=[]

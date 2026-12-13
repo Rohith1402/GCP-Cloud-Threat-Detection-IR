@@ -46,6 +46,9 @@ BEHAVIOUR_REPORT_FILE = (
     BASE_DIR / "reports" / "gcp_behaviour_alerts.json"
 )
 
+# Alerts from the LLM Guardrail Lab, written by llm_guardrail_alerts.py.
+LLM_REPORT_FILE = BASE_DIR / "reports" / "llm_guardrail_alerts.json"
+
 
 # Roles that give control over the project or let a principal act as, or
 # mint credentials for, other identities.
@@ -860,6 +863,62 @@ def load_behaviour_records(report_file=BEHAVIOUR_REPORT_FILE):
         return []
 
 
+def load_llm_alerts(report_file=None):
+    """LLM Guardrail Lab alerts, already in the standard SOC alert format."""
+
+    # Resolved at call time so tests can point LLM_REPORT_FILE elsewhere.
+    report_file = report_file or LLM_REPORT_FILE
+
+    try:
+        data = json.loads(Path(report_file).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return []
+
+    alerts = data.get("alerts") if isinstance(data, dict) else None
+
+    return [
+        alert for alert in alerts or []
+        if isinstance(alert, dict)
+        and alert.get("alert_id")
+        and str(alert.get("rule_id", "")).startswith("LLM-")
+    ]
+
+
+def label_llm_red_team(alerts, today=None):
+    """Guardrail Lab attacks are authorised red-team runs: EMULATED, suppressed."""
+
+    from datetime import date
+
+    today = (today or date.today()).isoformat()
+    labelled = []
+
+    for alert in alerts:
+        if alert.get("source_module") != "llm_guardrail_alerts":
+            labelled.append(alert)
+            continue
+
+        alert = {**alert, "evidence": {**(alert.get("evidence") or {}), "data_source": "EMULATED"}}
+        llm = alert["evidence"].get("llm") or {}
+
+        if alert.get("status", "OPEN") == "OPEN":
+            alert["status"] = "SUPPRESSED"
+            alert["disposition"] = "BENIGN_TRUE_POSITIVE"
+            alert["tuning"] = {
+                "tuning_id": "EMU-LLM",
+                "justification": (
+                    "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: "
+                    f"run '{llm.get('run')}', attack {llm.get('attack_id')}."
+                ),
+                "approved_by": "Lab owner (red-team runner)",
+                "approved_on": today,
+                "expires_on": None,
+            }
+
+        labelled.append(alert)
+
+    return labelled
+
+
 def normalise_behaviour_alert(record):
     """Convert a behaviour detection into the standard SOC alert format."""
 
@@ -1036,6 +1095,11 @@ def main():
                 f"[WARNING] Skipping invalid behaviour record: {error}"
             )
 
+    # Load alerts from the LLM Guardrail Lab (already normalised).
+    llm_alerts = load_llm_alerts()
+    print(f"LLM guardrail alerts loaded: {len(llm_alerts)}")
+    all_alerts.extend(llm_alerts)
+
     # Deduplicate and prioritise all SOC alerts.
     classified_alerts, summary = classify_alerts(all_alerts)
 
@@ -1048,6 +1112,7 @@ def main():
 
     # Alerts from authorised attack emulation: EMULATED, suppressed.
     classified_alerts = label_emulated(classified_alerts, load_windows())
+    classified_alerts = label_llm_red_team(classified_alerts)
     detection_quality = build_quality_report(
         classified_alerts,
         tuning_rules,

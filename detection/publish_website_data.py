@@ -50,7 +50,10 @@ SOURCE_DATA_LABELS = {
     "audit_log_alerts": "SYNTHETIC",
     "service_account_alerts": "SYNTHETIC",
     "scc_security_alerts": "SYNTHETIC",
+    "llm_guardrail_alerts": "EMULATED",
 }
+
+LLM_TARGET = "Guardrail Lab demo chatbot"
 
 EMAIL_PATTERN = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 PROJECT_PATTERN = re.compile(r"projects/([A-Za-z0-9][A-Za-z0-9-]{3,})")
@@ -289,6 +292,31 @@ def evidence_summary(alert):
     }
 
 
+def public_llm(alert):
+    """Outcome and guardrail findings of an LLM Guardrail Lab alert (no content)."""
+
+    evidence = alert.get("evidence") if isinstance(alert.get("evidence"), dict) else {}
+    llm = evidence.get("llm")
+
+    if not isinstance(llm, dict):
+        return None
+
+    return {
+        "attack_id": llm.get("attack_id"),
+        "run": llm.get("run"),
+        "suite": llm.get("suite"),
+        "guardrails_on": list(llm.get("guardrails_on") or []),
+        "category": llm.get("category"),
+        "outcome": llm.get("outcome"),
+        "success_signals": list(llm.get("success_signals") or []),
+        "guards": [
+            {"guard": g.get("guard"), "name": g.get("name"), "findings": list(g.get("findings") or [])}
+            for g in llm.get("guards") or []
+            if isinstance(g, dict)
+        ],
+    }
+
+
 def public_principal(value):
     """
     Keep identities (masked later as aliases) but never publish
@@ -400,11 +428,17 @@ def to_public_alert(alert, raw_labels=None, ai_note=None):
         "confidence": alert.get("confidence"),
         "source_module": alert.get("source_module"),
         "data_label": data_label(alert, raw_labels),
-        "principal": public_principal(alert.get("principal_or_resource")),
+        "principal": (
+            LLM_TARGET if alert.get("source_module") == "llm_guardrail_alerts"
+            else public_principal(alert.get("principal_or_resource"))
+        ),
         "description": alert.get("description"),
         "mitre_technique_id": alert.get("mitre_technique_id"),
         "mitre_technique_name": alert.get("mitre_technique_name"),
         "mitre_tactics": list(alert.get("mitre_tactics") or []),
+        "atlas": list(alert.get("atlas") or []) or None,
+        "owasp_llm": list(alert.get("owasp_llm") or []) or None,
+        "llm": public_llm(alert),
         "timestamp": alert.get("timestamp"),
         "status": alert.get("status") or "OPEN",
         "disposition": alert.get("disposition") or "UNREVIEWED",
@@ -433,7 +467,36 @@ def behaviour_rule_catalogue():
     ]
 
 
-def build_public_report(alerts, generated_at=None, tuning_rules=None, ai_triage=None):
+def load_llm_runs(report_file=None):
+    """Per-run counts from the LLM Guardrail Lab report (counts only)."""
+
+    report_file = Path(report_file or BASE_DIR / "reports" / "llm_guardrail_alerts.json")
+
+    try:
+        data = json.loads(report_file.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+    runs = data.get("runs") if isinstance(data, dict) else None
+
+    if not isinstance(runs, dict):
+        return {}
+
+    return {
+        str(name): {
+            "suite": run.get("suite"),
+            "guardrails_on": list(run.get("guardrails_on") or []),
+            "attacks": run.get("attacks"),
+            "outcomes": dict(run.get("outcomes") or {}),
+            "success_signals": dict(run.get("success_signals") or {}),
+            "guards": dict(run.get("guards") or {}),
+        }
+        for name, run in runs.items()
+        if isinstance(run, dict)
+    }
+
+
+def build_public_report(alerts, generated_at=None, tuning_rules=None, ai_triage=None, llm_runs=None):
     raw_labels = raw_event_labels(alerts)
 
     public_alerts = sorted(
@@ -496,6 +559,7 @@ def build_public_report(alerts, generated_at=None, tuning_rules=None, ai_triage=
             ),
             "behaviour_alerts": count_source("gcp_behaviour_alerts"),
             "correlation_alerts": count_source("gcp_event_correlations"),
+            "llm_alerts": count_source("llm_guardrail_alerts"),
             "ai_triaged_alerts": sum(
                 1 for alert in public_alerts if alert["ai_triage"]
             ),
@@ -508,6 +572,11 @@ def build_public_report(alerts, generated_at=None, tuning_rules=None, ai_triage=
         "mitre_coverage": build_coverage(
             alert["rule_id"] for alert in public_alerts
         ),
+        "llm_security": {
+            "source": "LLM Red-Team & Guardrail Lab",
+            "data": "EMULATED - authorised red-team runs on a demo chatbot",
+            "runs": llm_runs or {},
+        },
         "alerts": public_alerts,
     }
 
@@ -524,6 +593,7 @@ def main(input_file=INPUT_FILE, output_file=OUTPUT_FILE):
         alerts,
         tuning_rules=load_tuning_rules(),
         ai_triage=load_ai_triage(),
+        llm_runs=load_llm_runs(),
     )
 
     output_file = Path(output_file)
