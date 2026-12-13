@@ -87,7 +87,8 @@ The tests check each of these, so they are documented behaviour, not surprises.
 ## Use
 
 ```bash
-pip install pysigma==1.5.1 pysigma-backend-splunk==2.1.0 pysigma-backend-kusto==1.0.1
+# in a separate virtual environment: pySigma and streamlit need different versions of 'packaging'
+pip install -r requirements-rulepack.txt
 python -m rulepack.convert            # regenerate splunk/*.spl and sentinel/*.kql
 python -m rulepack.convert --check    # what CI runs
 python -m pytest -q tests/test_rulepack.py tests/test_rulepack_correlations.py

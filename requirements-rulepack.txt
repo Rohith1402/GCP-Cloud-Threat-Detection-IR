@@ -1,0 +1,8 @@
+# Only for regenerating the Splunk / Sentinel queries (python -m rulepack.convert).
+# Kept apart from requirements.txt: pySigma needs packaging>=26.3 and
+# streamlit 1.50 needs packaging<26, so they cannot share one environment.
+# GitHub Actions installs these on every push and checks the queries.
+pyyaml>=6.0
+pysigma==1.5.1
+pysigma-backend-splunk==2.1.0
+pysigma-backend-kusto==1.0.1

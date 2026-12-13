@@ -22,7 +22,7 @@ jobs:
       # The test suite uses synthetic sample data only, so it needs no
       # GCP credentials, no private reports and no local AI model.
       - name: Install test dependencies
-        run: python -m pip install --upgrade pip pytest pysigma==1.5.1 pysigma-backend-splunk==2.1.0 pysigma-backend-kusto==1.0.1
+        run: python -m pip install --upgrade pip pytest -r requirements-rulepack.txt
 
       - name: Run the test suite
         run: python -m pytest -q
