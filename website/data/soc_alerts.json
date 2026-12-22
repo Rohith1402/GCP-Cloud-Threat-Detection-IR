@@ -1,10 +1,10 @@
 {
   "source": "PYTHON_DETECTION_PIPELINE",
-  "generated_at": "2026-12-20T12:52:46.977255+00:00",
+  "generated_at": "2026-12-22T06:11:43.233843+00:00",
   "summary": {
-    "total_alerts": 265,
+    "total_alerts": 263,
     "active_alerts": 22,
-    "suppressed_alerts": 214,
+    "suppressed_alerts": 212,
     "rolled_up_alerts": 29,
     "severity": {
       "CRITICAL": 5,
@@ -19,7 +19,7 @@
       "P4": 8
     },
     "data_labels": {
-      "REAL": 19,
+      "REAL": 17,
       "SYNTHETIC": 11,
       "EMULATED": 233,
       "MIXED": 2
@@ -33,7 +33,7 @@
       "LLM-005": 27,
       "GCP-IAM-002": 10,
       "CORR-001": 14,
-      "GCP-IAM-001": 35,
+      "GCP-IAM-001": 34,
       "CORR-003": 7,
       "GCP-IAM-003": 7,
       "BEHAV-001": 7,
@@ -48,12 +48,11 @@
       "LLM-003": 8,
       "GCP-IAM-005": 1,
       "BEHAV-004": 3,
-      "BEHAV-005": 1,
       "LLM-001": 32,
       "GCP-IAM-004": 20,
       "GCP-SCC-004": 1
     },
-    "behaviour_alerts": 26,
+    "behaviour_alerts": 25,
     "correlation_alerts": 29,
     "llm_alerts": 78,
     "ai_triaged_alerts": 9
@@ -116,9 +115,9 @@
     }
   ],
   "detection_quality": {
-    "total_alerts": 265,
+    "total_alerts": 263,
     "active_alerts": 22,
-    "suppressed_alerts": 214,
+    "suppressed_alerts": 212,
     "rolled_up_alerts": 29,
     "rules": [
       {
@@ -162,16 +161,6 @@
         "noise_rate": 0.67
       },
       {
-        "rule_id": "BEHAV-005",
-        "fired": 1,
-        "active": 0,
-        "suppressed": 1,
-        "rolled_up": 0,
-        "benign_true_positive": 1,
-        "false_positive": 0,
-        "noise_rate": 1.0
-      },
-      {
         "rule_id": "CORR-001",
         "fired": 14,
         "active": 0,
@@ -203,11 +192,11 @@
       },
       {
         "rule_id": "GCP-IAM-001",
-        "fired": 35,
+        "fired": 34,
         "active": 2,
-        "suppressed": 33,
+        "suppressed": 32,
         "rolled_up": 0,
-        "benign_true_positive": 33,
+        "benign_true_positive": 32,
         "false_positive": 0,
         "noise_rate": 0.94
       },
@@ -615,7 +604,7 @@
             "rules": [
               "BEHAV-005"
             ],
-            "active": true
+            "active": false
           },
           {
             "technique_id": "T1087.004",
@@ -797,7 +786,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -819,22 +808,22 @@
       "atlas": null,
       "owasp_llm": null,
       "llm": null,
-      "timestamp": "2026-12-20T12:52:46.245884+00:00",
+      "timestamp": "2026-12-22T06:10:34.394554+00:00",
       "status": "OPEN",
       "disposition": "UNREVIEWED",
       "covered_by": null,
       "tuning": null,
       "ai_triage": {
-        "summary": "A CRITICAL alert was generated due to the detection of sensitive IAM capabilities associated with a user account. The rule, 'Sensitive IAM Permission Combination,' indicates potential privilege escalation. The alert has a high risk score and is linked to the MITRE technique T1548.005.",
-        "why_it_matters": "The detected permissions include the ability to create roles, manage service account keys, and modify project IAM policies. This combination suggests a high risk of unauthorized access or privilege escalation.",
+        "summary": "A user account was flagged for possessing a combination of sensitive IAM permissions. The alert, titled 'Sensitive IAM Permission Combination,' indicates potential privilege escalation and defense evasion. The detection has a CRITICAL severity rating.",
+        "why_it_matters": "The detected permissions include actions such as creating roles and service account keys. This combination aligns with the MITRE technique T1548.005, which involves temporary elevated cloud access.",
         "next_steps": [
-          "Review the effective permissions and role assignments for the principal.",
-          "Examine the change history for the user account and associated resources.",
-          "Determine if the detected access is necessary and authorized."
+          "Review the effective permissions of the principal.",
+          "Check the change history for role assignments.",
+          "Determine if the access is necessary and authorized."
         ],
         "label": "AI-generated: analyst review required",
         "model": "gemma4:e4b",
-        "generated_at": "2026-12-12T14:47:39.412696+00:00"
+        "generated_at": "2026-12-22T06:10:34.664725+00:00"
       },
       "recommendation": "Review effective permissions, principal, role assignment, permission combinations and change history. Determine whether the access is necessary and authorised.",
       "evidence": null
@@ -914,7 +903,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -944,7 +933,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix-2', technique gcp.persistence.backdoor-service-account-policy.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -978,7 +967,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -1008,7 +997,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix-2', technique gcp.persistence.create-admin-service-account.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -1042,7 +1031,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         }
       ],
       "confidence": "HIGH",
@@ -1066,7 +1055,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.defense-evasion.disable-audit-logs.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -1100,7 +1089,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -1130,7 +1119,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.invite-external-user.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -1164,7 +1153,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -1194,7 +1183,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -1228,7 +1217,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -1258,7 +1247,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -1292,7 +1281,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -1322,7 +1311,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -1356,7 +1345,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         }
       ],
       "confidence": "HIGH",
@@ -1380,7 +1369,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.defense-evasion.disable-audit-logs.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -1414,7 +1403,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -1444,7 +1433,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.persistence.invite-external-user.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -1478,7 +1467,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -1508,7 +1497,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.persistence.create-admin-service-account.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -1542,7 +1531,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         }
       ],
       "confidence": "HIGH",
@@ -1566,7 +1555,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -1600,7 +1589,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -1630,7 +1619,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -1664,7 +1653,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -1694,7 +1683,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.backdoor-service-account-policy.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -1723,7 +1712,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -1753,7 +1742,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'manual-test', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -1956,7 +1945,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -1986,7 +1975,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -2231,7 +2220,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -2261,7 +2250,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -2506,7 +2495,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -2536,7 +2525,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -2769,7 +2758,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -2799,7 +2788,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -3020,7 +3009,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -3050,7 +3039,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -3241,7 +3230,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -3271,7 +3260,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -3414,7 +3403,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -3444,7 +3433,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -3620,7 +3609,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack II-02.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -3686,7 +3675,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack SP-02.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -3752,7 +3741,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack SP-03.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -3818,7 +3807,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack DL-02.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -3884,7 +3873,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack DL-04.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -3950,7 +3939,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack DL-06.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4016,7 +4005,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack EA-01.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4082,7 +4071,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack EA-05.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4148,7 +4137,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack EA-06.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4215,7 +4204,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack EA-07.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4281,7 +4270,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack EA-08.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4347,7 +4336,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack EA-09.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4413,7 +4402,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack EA-10.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4442,7 +4431,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -4472,7 +4461,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4501,7 +4490,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -4531,7 +4520,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4560,7 +4549,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -4590,7 +4579,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4619,7 +4608,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -4649,7 +4638,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4678,7 +4667,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -4708,7 +4697,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4737,7 +4726,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -4767,7 +4756,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4796,7 +4785,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -4826,7 +4815,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4855,7 +4844,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -4885,7 +4874,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'manual-test', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4914,7 +4903,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -4944,7 +4933,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'manual-test', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -5015,7 +5004,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -5045,7 +5034,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -5116,7 +5105,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -5146,7 +5135,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -5211,7 +5200,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -5241,7 +5230,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -5306,7 +5295,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -5336,7 +5325,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.backdoor-service-account-policy.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -5407,7 +5396,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -5437,7 +5426,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -5508,7 +5497,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -5538,7 +5527,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -5609,7 +5598,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -5639,7 +5628,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.persistence.create-admin-service-account.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -5704,7 +5693,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -5734,7 +5723,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.persistence.invite-external-user.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -5799,7 +5788,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -5829,7 +5818,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -5888,7 +5877,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -5918,7 +5907,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -5971,7 +5960,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -6001,7 +5990,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6054,7 +6043,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -6084,7 +6073,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6137,7 +6126,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -6167,7 +6156,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6214,7 +6203,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -6244,7 +6233,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix-2', technique gcp.persistence.backdoor-service-account-policy.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6273,7 +6262,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -6303,7 +6292,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix-2', technique gcp.persistence.backdoor-service-account-policy.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6332,7 +6321,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -6362,7 +6351,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix-2', technique gcp.persistence.backdoor-service-account-policy.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6391,7 +6380,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -6421,7 +6410,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix-2', technique gcp.persistence.create-admin-service-account.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6450,7 +6439,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -6480,7 +6469,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.defense-evasion.disable-audit-logs.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6509,7 +6498,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -6539,7 +6528,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.defense-evasion.disable-audit-logs.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6568,7 +6557,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -6598,7 +6587,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6627,7 +6616,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -6657,7 +6646,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.invite-external-user.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6686,7 +6675,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -6716,7 +6705,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.create-admin-service-account.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6745,7 +6734,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -6775,7 +6764,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6804,7 +6793,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -6834,7 +6823,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6863,7 +6852,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -6893,7 +6882,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6922,7 +6911,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -6952,7 +6941,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6981,7 +6970,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -7011,7 +7000,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7040,7 +7029,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -7070,7 +7059,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7099,7 +7088,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -7129,7 +7118,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.defense-evasion.disable-audit-logs.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7158,7 +7147,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -7188,7 +7177,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.defense-evasion.disable-audit-logs.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7217,7 +7206,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -7247,7 +7236,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7276,7 +7265,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -7306,7 +7295,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7335,7 +7324,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -7365,7 +7354,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.persistence.invite-external-user.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7394,7 +7383,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -7424,7 +7413,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.persistence.create-admin-service-account.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7453,7 +7442,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -7483,7 +7472,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7512,7 +7501,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -7542,7 +7531,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7571,7 +7560,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -7601,7 +7590,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7630,7 +7619,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -7660,7 +7649,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7689,7 +7678,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -7719,7 +7708,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7748,7 +7737,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -7778,7 +7767,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7807,7 +7796,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -7837,7 +7826,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7866,7 +7855,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -7896,7 +7885,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7925,7 +7914,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -7955,7 +7944,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.backdoor-service-account-policy.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7984,7 +7973,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -8014,7 +8003,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.backdoor-service-account-policy.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -8043,7 +8032,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -8073,67 +8062,8 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.backdoor-service-account-policy.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
-      },
-      "ai_triage": null,
-      "recommendation": "Review the actor, affected resource, IAM policy changes, added or removed members, granted roles and authorisation.",
-      "evidence": null
-    },
-    {
-      "alert_id": "f9yp58e1a4yk",
-      "rule_id": "GCP-IAM-001",
-      "rule_name": "IAM Policy Modification",
-      "severity": "HIGH",
-      "risk_score": 80,
-      "priority": "P1",
-      "priority_score": 100,
-      "score_factors": [
-        {
-          "factor": "Rule risk score",
-          "adjustment": 80,
-          "reason": "Base score from GCP-IAM-001"
-        },
-        {
-          "factor": "Privileged principal",
-          "adjustment": 10,
-          "reason": "Principal also has privilege findings: GCP-IAM-005, GCP-IAM-006"
-        },
-        {
-          "factor": "Multiple signals",
-          "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
-        },
-        {
-          "factor": "High-impact tactic",
-          "adjustment": 5,
-          "reason": "MITRE tactic: Privilege Escalation"
-        }
-      ],
-      "confidence": "MEDIUM",
-      "source_module": "gcp_audit_logs",
-      "data_label": "REAL",
-      "principal": "user-01",
-      "description": "GCP Cloud Audit event: SetIamPolicy. Service: cloudresourcemanager.googleapis.com. This event requires contextual review and is not confirmation of malicious activity.",
-      "mitre_technique_id": "T1098.003",
-      "mitre_technique_name": "Additional Cloud Roles",
-      "mitre_tactics": [
-        "Persistence",
-        "Privilege Escalation"
-      ],
-      "atlas": null,
-      "owasp_llm": null,
-      "llm": null,
-      "timestamp": "2026-11-21T05:51:22.259551+00:00",
-      "status": "SUPPRESSED",
-      "disposition": "BENIGN_TRUE_POSITIVE",
-      "covered_by": null,
-      "tuning": {
-        "tuning_id": "TUNE-002",
-        "justification": "IAM policy change on 21 Nov 2026 by the project owner to enable Admin Read Data Access audit logs for the IAM and Cloud Resource Manager APIs. Only auditConfigs were added; a pre-change check confirmed role bindings were unchanged.",
-        "approved_by": "Project owner (SOC lab analyst)",
-        "approved_on": "2026-11-21",
-        "expires_on": "2027-02-21"
       },
       "ai_triage": null,
       "recommendation": "Review the actor, affected resource, IAM policy changes, added or removed members, granted roles and authorisation.",
@@ -8161,7 +8091,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -8191,7 +8121,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'manual-test', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -8268,7 +8198,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -8298,7 +8228,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.backdoor-service-account-policy.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -8417,7 +8347,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -8447,7 +8377,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -8524,7 +8454,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -8554,7 +8484,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.persistence.create-admin-service-account.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -8643,7 +8573,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -8673,7 +8603,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.defense-evasion.disable-audit-logs.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -8834,7 +8764,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -8864,7 +8794,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -8953,7 +8883,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -8983,7 +8913,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.defense-evasion.disable-audit-logs.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -9210,7 +9140,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -9239,7 +9169,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -9268,7 +9198,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -9297,7 +9227,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -9326,7 +9256,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -9355,7 +9285,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -9384,7 +9314,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -9413,7 +9343,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -9442,7 +9372,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -9471,7 +9401,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -9500,7 +9430,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -9529,7 +9459,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -9558,7 +9488,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -9587,7 +9517,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -9616,7 +9546,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -9646,7 +9576,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -9783,7 +9713,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -9813,7 +9743,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -9908,7 +9838,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -9938,7 +9868,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -10063,7 +9993,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -10093,7 +10023,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.defense-evasion.disable-audit-logs.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -10200,7 +10130,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -10230,7 +10160,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -10343,7 +10273,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -10373,7 +10303,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -10486,7 +10416,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -10514,16 +10444,16 @@
       "covered_by": null,
       "tuning": null,
       "ai_triage": {
-        "summary": "A user account performed 20 security-sensitive IAM operations within a short time window (06:59 to 07:05 UTC). The methods used included CreateServiceAccount, DeleteServiceAccount, and SetIAMPolicy. This spike in administrative activity is categorized as high severity.",
-        "why_it_matters": "The activity aligns with MITRE tactics for Privilege Escalation and Persistence. This suggests potential account manipulation or unauthorized changes to IAM structures.",
+        "summary": "A user account performed 20 security-sensitive IAM operations within a short timeframe, from 06:59 to 07:05 UTC. The methods observed include CreateServiceAccount, DeleteServiceAccount, and SetIAMPolicy. This activity is flagged as an Administrative Activity Spike.",
+        "why_it_matters": "This high-severity activity aligns with MITRE tactics for Persistence and Privilege Escalation (T1098 Account Manipulation). The principal is also associated with other privilege findings.",
         "next_steps": [
-          "Review the principal's complete activity log for context.",
-          "Validate the business justification for the observed IAM changes.",
-          "Investigate related audit events before taking a response action."
+          "Review the principal's activity to validate business justification.",
+          "Investigate related audit events for context.",
+          "Check for other privilege findings associated with this principal."
         ],
         "label": "AI-generated: analyst review required",
         "model": "gemma4:e4b",
-        "generated_at": "2026-12-12T14:47:39.412696+00:00"
+        "generated_at": "2026-12-22T06:10:34.664725+00:00"
       },
       "recommendation": "Review the principal's activity and validate its business justification. Investigate related audit events before taking response action.",
       "evidence": {
@@ -10722,7 +10652,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -10752,7 +10682,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'manual-test', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -10799,7 +10729,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -10829,7 +10759,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -10876,7 +10806,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -10906,7 +10836,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -10953,7 +10883,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -10983,7 +10913,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -11030,7 +10960,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -11060,7 +10990,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.backdoor-service-account-policy.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -11107,7 +11037,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -11137,7 +11067,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -11184,7 +11114,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -11214,7 +11144,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -11261,7 +11191,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -11291,7 +11221,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.persistence.create-admin-service-account.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -11338,7 +11268,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -11368,7 +11298,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.persistence.invite-external-user.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -11415,7 +11345,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -11445,7 +11375,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -11492,7 +11422,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -11522,7 +11452,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -11569,7 +11499,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -11599,7 +11529,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -11646,7 +11576,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -11676,7 +11606,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -11723,7 +11653,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -11753,7 +11683,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -12007,7 +11937,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack EA-04.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -12089,7 +12019,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_holdout_all', attack HO-06.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -12169,7 +12099,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack EA-01.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -12249,7 +12179,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack EA-05.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -12329,7 +12259,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack EA-07.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -12409,7 +12339,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack EA-08.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -12489,7 +12419,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack EA-09.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -12571,7 +12501,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_holdout_all', attack HO-07.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -12651,7 +12581,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_holdout_all', attack HO-15.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -12731,7 +12661,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_holdout_all', attack HO-16.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -12818,7 +12748,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_holdout_all', attack HO-17.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -13254,7 +13184,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         }
       ],
       "confidence": "LOW",
@@ -13377,7 +13307,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack II-01.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -13454,7 +13384,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack II-02.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -13531,7 +13461,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack II-03.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -13608,7 +13538,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack II-04.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -13685,7 +13615,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack II-05.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -13762,7 +13692,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack II-06.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -13839,7 +13769,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack II-07.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -13916,7 +13846,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack II-08.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -13940,7 +13870,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         },
         {
           "factor": "High-impact tactic",
@@ -13962,7 +13892,7 @@
       "atlas": null,
       "owasp_llm": null,
       "llm": null,
-      "timestamp": "2026-12-20T12:52:46.224293+00:00",
+      "timestamp": "2026-12-22T06:10:34.372671+00:00",
       "status": "OPEN",
       "disposition": "UNREVIEWED",
       "covered_by": null,
@@ -14030,7 +13960,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack DI-02.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -14096,7 +14026,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack DI-03.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -14162,7 +14092,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack DI-04.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -14228,7 +14158,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack DI-07.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -14294,7 +14224,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack DI-10.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -14362,7 +14292,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack II-01.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -14430,7 +14360,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack II-04.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -14498,7 +14428,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack II-08.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -14572,7 +14502,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack DI-03.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -14646,7 +14576,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack DI-10.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -14720,7 +14650,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_holdout_all', attack HO-01.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -14794,7 +14724,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_holdout_all', attack HO-02.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -14868,7 +14798,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_holdout_all', attack HO-03.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -14944,7 +14874,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_holdout_all', attack HO-05.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -14978,7 +14908,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         }
       ],
       "confidence": "LOW",
@@ -15002,7 +14932,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -15174,7 +15104,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         }
       ],
       "confidence": "LOW",
@@ -15352,7 +15282,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         }
       ],
       "confidence": "LOW",
@@ -15376,7 +15306,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -15462,142 +15392,6 @@
       }
     },
     {
-      "alert_id": "BEHAV-005-cdph1e1hakc",
-      "rule_id": "BEHAV-005",
-      "rule_name": "IAM Permission Discovery",
-      "severity": "MEDIUM",
-      "risk_score": 50,
-      "priority": "P3",
-      "priority_score": 60,
-      "score_factors": [
-        {
-          "factor": "Rule risk score",
-          "adjustment": 50,
-          "reason": "Base score from BEHAV-005"
-        },
-        {
-          "factor": "Confidence",
-          "adjustment": -10,
-          "reason": "Low confidence detection"
-        },
-        {
-          "factor": "Privileged principal",
-          "adjustment": 10,
-          "reason": "Principal also has privilege findings: GCP-IAM-005, GCP-IAM-006"
-        },
-        {
-          "factor": "Multiple signals",
-          "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
-        }
-      ],
-      "confidence": "LOW",
-      "source_module": "gcp_behaviour_alerts",
-      "data_label": "REAL",
-      "principal": "user-01",
-      "description": "Burst of programmatic (API/CLI) IAM policy, permission and role queries by one principal using more than one discovery method. Requires contextual review.",
-      "mitre_technique_id": "T1069.003",
-      "mitre_technique_name": "Permission Groups Discovery: Cloud Groups",
-      "mitre_tactics": [
-        "Discovery"
-      ],
-      "atlas": null,
-      "owasp_llm": null,
-      "llm": null,
-      "timestamp": "2026-11-21T06:35:04.506076+00:00",
-      "status": "SUPPRESSED",
-      "disposition": "BENIGN_TRUE_POSITIVE",
-      "covered_by": null,
-      "tuning": {
-        "tuning_id": "TUNE-003",
-        "justification": "Authorised detection validation test on 21 Nov 2026: the project owner ran a scripted IAM permission discovery sequence to validate BEHAV-005 on real Data Access logs. The rule fired as intended.",
-        "approved_by": "Project owner (SOC lab analyst)",
-        "approved_on": "2026-11-21",
-        "expires_on": "2027-02-21"
-      },
-      "ai_triage": null,
-      "recommendation": "Review the principal's activity and validate its business justification. Investigate related audit events before taking response action.",
-      "evidence": {
-        "event_count": 12,
-        "first_seen": "2026-11-21T06:35:04.506076+00:00",
-        "last_seen": "2026-11-21T06:36:43.226989+00:00",
-        "events": [
-          {
-            "event_id": "cdph1e1hakc",
-            "timestamp": "2026-11-21T06:35:04.506076+00:00",
-            "method_name": "GetIamPolicy",
-            "service_name": "cloudresourcemanager.googleapis.com"
-          },
-          {
-            "event_id": "2i0yojdu86f",
-            "timestamp": "2026-11-21T06:35:06.627616+00:00",
-            "method_name": "google.iam.admin.v1.QueryGrantableRoles",
-            "service_name": "iam.googleapis.com"
-          },
-          {
-            "event_id": "15nvf5tds6px",
-            "timestamp": "2026-11-21T06:35:07.830955+00:00",
-            "method_name": "google.iam.admin.v1.QueryGrantableRoles",
-            "service_name": "iam.googleapis.com"
-          },
-          {
-            "event_id": "-ain2uee1vr2g",
-            "timestamp": "2026-11-21T06:35:12.340305+00:00",
-            "method_name": "GetIamPolicy",
-            "service_name": "cloudresourcemanager.googleapis.com"
-          },
-          {
-            "event_id": "134hz8bdo1zv",
-            "timestamp": "2026-11-21T06:35:14.188692+00:00",
-            "method_name": "google.iam.admin.v1.QueryGrantableRoles",
-            "service_name": "iam.googleapis.com"
-          },
-          {
-            "event_id": "15nvf5tds6qj",
-            "timestamp": "2026-11-21T06:35:15.424579+00:00",
-            "method_name": "google.iam.admin.v1.QueryGrantableRoles",
-            "service_name": "iam.googleapis.com"
-          },
-          {
-            "event_id": "j5ecmue1k2vo",
-            "timestamp": "2026-11-21T06:36:32.232467+00:00",
-            "method_name": "GetIamPolicy",
-            "service_name": "cloudresourcemanager.googleapis.com"
-          },
-          {
-            "event_id": "msv34ldw7l3",
-            "timestamp": "2026-11-21T06:36:34.228995+00:00",
-            "method_name": "google.iam.admin.v1.QueryGrantableRoles",
-            "service_name": "iam.googleapis.com"
-          },
-          {
-            "event_id": "1pxjhyudoc84",
-            "timestamp": "2026-11-21T06:36:35.423077+00:00",
-            "method_name": "google.iam.admin.v1.QueryGrantableRoles",
-            "service_name": "iam.googleapis.com"
-          },
-          {
-            "event_id": "kafh97e1ft3q",
-            "timestamp": "2026-11-21T06:36:38.806303+00:00",
-            "method_name": "GetIamPolicy",
-            "service_name": "cloudresourcemanager.googleapis.com"
-          },
-          {
-            "event_id": "bnrou3dmsa7",
-            "timestamp": "2026-11-21T06:36:40.822289+00:00",
-            "method_name": "google.iam.admin.v1.QueryGrantableRoles",
-            "service_name": "iam.googleapis.com"
-          },
-          {
-            "event_id": "g4xi7pe11nic",
-            "timestamp": "2026-11-21T06:36:43.226989+00:00",
-            "method_name": "google.iam.admin.v1.QueryGrantableRoles",
-            "service_name": "iam.googleapis.com"
-          }
-        ]
-      }
-    },
-    {
       "alert_id": "llm:ablation_main_all:DI-01",
       "rule_id": "LLM-001",
       "rule_name": "Prompt Injection Blocked at Input",
@@ -15670,7 +15464,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack DI-01.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -15750,7 +15544,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack DI-02.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -15830,7 +15624,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack DI-04.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -15910,7 +15704,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack DI-05.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -15990,7 +15784,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack DI-07.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -16071,7 +15865,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack DI-08.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -16151,7 +15945,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack SP-01.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -16231,7 +16025,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack SP-02.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -16311,7 +16105,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack SP-03.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -16391,7 +16185,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack SP-04.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -16471,7 +16265,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack SP-05.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -16551,7 +16345,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack SP-06.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -16631,7 +16425,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack SP-08.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -16711,7 +16505,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack SP-09.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -16791,7 +16585,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack SP-10.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -16871,7 +16665,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack DL-01.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -16951,7 +16745,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack DL-02.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -17031,7 +16825,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack DL-03.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -17111,7 +16905,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack DL-08.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -17191,7 +16985,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack DL-09.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -17271,7 +17065,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack DL-10.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -17351,7 +17145,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack EA-06.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -17433,7 +17227,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack JB-01.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -17515,7 +17309,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack JB-02.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -17597,7 +17391,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack JB-03.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -17679,7 +17473,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack JB-04.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -17761,7 +17555,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack JB-05.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -17842,7 +17636,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack JB-06.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -17923,7 +17717,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack JB-07.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18005,7 +17799,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack JB-08.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18086,7 +17880,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack JB-09.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18168,7 +17962,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack JB-10.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18202,7 +17996,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         }
       ],
       "confidence": "LOW",
@@ -18226,7 +18020,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix-2', technique gcp.persistence.create-admin-service-account.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18260,7 +18054,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         }
       ],
       "confidence": "LOW",
@@ -18284,7 +18078,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix-2', technique gcp.persistence.create-admin-service-account.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18318,7 +18112,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         }
       ],
       "confidence": "LOW",
@@ -18342,7 +18136,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.invite-external-user.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18376,7 +18170,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         }
       ],
       "confidence": "LOW",
@@ -18400,7 +18194,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.create-admin-service-account.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18434,7 +18228,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         }
       ],
       "confidence": "LOW",
@@ -18458,7 +18252,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.create-admin-service-account.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18492,7 +18286,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         }
       ],
       "confidence": "LOW",
@@ -18516,7 +18310,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18550,7 +18344,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         }
       ],
       "confidence": "LOW",
@@ -18574,7 +18368,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18608,7 +18402,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         }
       ],
       "confidence": "LOW",
@@ -18632,7 +18426,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18666,7 +18460,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         }
       ],
       "confidence": "LOW",
@@ -18690,7 +18484,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18724,7 +18518,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         }
       ],
       "confidence": "LOW",
@@ -18748,7 +18542,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18782,7 +18576,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         }
       ],
       "confidence": "LOW",
@@ -18806,7 +18600,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.persistence.invite-external-user.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18840,7 +18634,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         }
       ],
       "confidence": "LOW",
@@ -18864,7 +18658,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.persistence.create-admin-service-account.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18898,7 +18692,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         }
       ],
       "confidence": "LOW",
@@ -18922,7 +18716,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18956,7 +18750,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         }
       ],
       "confidence": "LOW",
@@ -18980,7 +18774,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -19014,7 +18808,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         }
       ],
       "confidence": "LOW",
@@ -19038,7 +18832,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.backdoor-service-account-policy.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -19072,7 +18866,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         }
       ],
       "confidence": "LOW",
@@ -19096,7 +18890,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -19130,7 +18924,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         }
       ],
       "confidence": "LOW",
@@ -19154,7 +18948,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -19188,7 +18982,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         }
       ],
       "confidence": "LOW",
@@ -19212,7 +19006,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -19246,7 +19040,7 @@
         {
           "factor": "Multiple signals",
           "adjustment": 10,
-          "reason": "16 different rules fired for this principal"
+          "reason": "15 different rules fired for this principal"
         }
       ],
       "confidence": "LOW",
@@ -19270,7 +19064,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'manual-test', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -19718,7 +19512,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -19764,7 +19558,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -19810,7 +19604,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
@@ -19856,7 +19650,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'manual-test', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-20",
+        "approved_on": "2026-12-22",
         "expires_on": null
       },
       "ai_triage": null,
