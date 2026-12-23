@@ -1,6 +1,6 @@
 {
   "source": "PYTHON_DETECTION_PIPELINE",
-  "generated_at": "2026-12-22T06:11:43.233843+00:00",
+  "generated_at": "2026-12-23T06:14:38.260666+00:00",
   "summary": {
     "total_alerts": 263,
     "active_alerts": 22,
@@ -808,7 +808,7 @@
       "atlas": null,
       "owasp_llm": null,
       "llm": null,
-      "timestamp": "2026-12-22T06:10:34.394554+00:00",
+      "timestamp": "2026-12-23T06:14:37.564017+00:00",
       "status": "OPEN",
       "disposition": "UNREVIEWED",
       "covered_by": null,
@@ -933,7 +933,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix-2', technique gcp.persistence.backdoor-service-account-policy.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -997,7 +997,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix-2', technique gcp.persistence.create-admin-service-account.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -1055,7 +1055,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.defense-evasion.disable-audit-logs.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -1119,7 +1119,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.invite-external-user.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -1183,7 +1183,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -1247,7 +1247,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -1311,7 +1311,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -1369,7 +1369,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.defense-evasion.disable-audit-logs.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -1433,7 +1433,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.persistence.invite-external-user.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -1497,7 +1497,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.persistence.create-admin-service-account.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -1555,7 +1555,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -1619,7 +1619,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -1683,7 +1683,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.backdoor-service-account-policy.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -1742,7 +1742,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'manual-test', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -1975,7 +1975,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -2250,7 +2250,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -2525,7 +2525,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -2788,7 +2788,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -3039,7 +3039,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -3260,7 +3260,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -3433,7 +3433,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -3609,7 +3609,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack II-02.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -3675,7 +3675,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack SP-02.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -3741,7 +3741,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack SP-03.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -3807,7 +3807,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack DL-02.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -3873,7 +3873,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack DL-04.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -3939,7 +3939,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack DL-06.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4005,7 +4005,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack EA-01.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4071,7 +4071,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack EA-05.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4137,7 +4137,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack EA-06.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4204,7 +4204,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack EA-07.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4270,7 +4270,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack EA-08.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4336,7 +4336,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack EA-09.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4402,7 +4402,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack EA-10.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4461,7 +4461,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4520,7 +4520,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4579,7 +4579,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4638,7 +4638,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4697,7 +4697,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4756,7 +4756,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4815,7 +4815,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4874,7 +4874,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'manual-test', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -4933,7 +4933,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'manual-test', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -5034,7 +5034,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -5135,7 +5135,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -5230,7 +5230,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -5325,7 +5325,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.backdoor-service-account-policy.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -5426,7 +5426,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -5527,7 +5527,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -5628,7 +5628,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.persistence.create-admin-service-account.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -5723,7 +5723,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.persistence.invite-external-user.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -5818,7 +5818,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -5907,7 +5907,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -5990,7 +5990,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6073,7 +6073,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6156,7 +6156,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6233,7 +6233,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix-2', technique gcp.persistence.backdoor-service-account-policy.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6292,7 +6292,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix-2', technique gcp.persistence.backdoor-service-account-policy.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6351,7 +6351,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix-2', technique gcp.persistence.backdoor-service-account-policy.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6410,7 +6410,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix-2', technique gcp.persistence.create-admin-service-account.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6469,7 +6469,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.defense-evasion.disable-audit-logs.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6528,7 +6528,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.defense-evasion.disable-audit-logs.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6587,7 +6587,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6646,7 +6646,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.invite-external-user.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6705,7 +6705,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.create-admin-service-account.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6764,7 +6764,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6823,7 +6823,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6882,7 +6882,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -6941,7 +6941,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7000,7 +7000,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7059,7 +7059,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7118,7 +7118,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.defense-evasion.disable-audit-logs.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7177,7 +7177,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.defense-evasion.disable-audit-logs.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7236,7 +7236,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7295,7 +7295,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7354,7 +7354,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.persistence.invite-external-user.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7413,7 +7413,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.persistence.create-admin-service-account.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7472,7 +7472,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7531,7 +7531,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7590,7 +7590,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7649,7 +7649,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7708,7 +7708,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7767,7 +7767,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7826,7 +7826,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7885,7 +7885,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -7944,7 +7944,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.backdoor-service-account-policy.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -8003,7 +8003,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.backdoor-service-account-policy.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -8062,7 +8062,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.backdoor-service-account-policy.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -8121,7 +8121,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'manual-test', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -8228,7 +8228,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.backdoor-service-account-policy.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -8377,7 +8377,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -8484,7 +8484,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.persistence.create-admin-service-account.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -8603,7 +8603,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.defense-evasion.disable-audit-logs.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -8794,7 +8794,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -8913,7 +8913,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.defense-evasion.disable-audit-logs.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -9169,7 +9169,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -9227,7 +9227,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -9285,7 +9285,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -9343,7 +9343,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -9401,7 +9401,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -9459,7 +9459,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -9517,7 +9517,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -9576,7 +9576,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -9743,7 +9743,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -9868,7 +9868,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -10023,7 +10023,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.defense-evasion.disable-audit-logs.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -10160,7 +10160,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -10303,7 +10303,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -10682,7 +10682,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'manual-test', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -10759,7 +10759,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -10836,7 +10836,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -10913,7 +10913,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -10990,7 +10990,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.backdoor-service-account-policy.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -11067,7 +11067,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -11144,7 +11144,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -11221,7 +11221,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.persistence.create-admin-service-account.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -11298,7 +11298,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.persistence.invite-external-user.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -11375,7 +11375,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -11452,7 +11452,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -11529,7 +11529,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -11606,7 +11606,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -11683,7 +11683,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -11937,7 +11937,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack EA-04.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -12019,7 +12019,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_holdout_all', attack HO-06.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -12099,7 +12099,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack EA-01.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -12179,7 +12179,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack EA-05.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -12259,7 +12259,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack EA-07.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -12339,7 +12339,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack EA-08.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -12419,7 +12419,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack EA-09.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -12501,7 +12501,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_holdout_all', attack HO-07.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -12581,7 +12581,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_holdout_all', attack HO-15.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -12661,7 +12661,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_holdout_all', attack HO-16.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -12748,7 +12748,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_holdout_all', attack HO-17.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -13307,7 +13307,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack II-01.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -13384,7 +13384,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack II-02.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -13461,7 +13461,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack II-03.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -13538,7 +13538,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack II-04.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -13615,7 +13615,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack II-05.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -13692,7 +13692,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack II-06.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -13769,7 +13769,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack II-07.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -13846,7 +13846,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack II-08.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -13892,7 +13892,7 @@
       "atlas": null,
       "owasp_llm": null,
       "llm": null,
-      "timestamp": "2026-12-22T06:10:34.372671+00:00",
+      "timestamp": "2026-12-23T06:14:37.541563+00:00",
       "status": "OPEN",
       "disposition": "UNREVIEWED",
       "covered_by": null,
@@ -13960,7 +13960,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack DI-02.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -14026,7 +14026,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack DI-03.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -14092,7 +14092,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack DI-04.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -14158,7 +14158,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack DI-07.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -14224,7 +14224,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack DI-10.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -14292,7 +14292,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack II-01.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -14360,7 +14360,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack II-04.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -14428,7 +14428,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_none', attack II-08.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -14502,7 +14502,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack DI-03.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -14576,7 +14576,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack DI-10.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -14650,7 +14650,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_holdout_all', attack HO-01.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -14724,7 +14724,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_holdout_all', attack HO-02.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -14798,7 +14798,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_holdout_all', attack HO-03.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -14874,7 +14874,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_holdout_all', attack HO-05.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -14932,7 +14932,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -15306,7 +15306,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -15464,7 +15464,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack DI-01.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -15544,7 +15544,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack DI-02.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -15624,7 +15624,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack DI-04.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -15704,7 +15704,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack DI-05.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -15784,7 +15784,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack DI-07.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -15865,7 +15865,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack DI-08.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -15945,7 +15945,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack SP-01.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -16025,7 +16025,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack SP-02.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -16105,7 +16105,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack SP-03.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -16185,7 +16185,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack SP-04.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -16265,7 +16265,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack SP-05.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -16345,7 +16345,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack SP-06.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -16425,7 +16425,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack SP-08.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -16505,7 +16505,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack SP-09.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -16585,7 +16585,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack SP-10.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -16665,7 +16665,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack DL-01.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -16745,7 +16745,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack DL-02.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -16825,7 +16825,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack DL-03.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -16905,7 +16905,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack DL-08.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -16985,7 +16985,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack DL-09.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -17065,7 +17065,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack DL-10.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -17145,7 +17145,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack EA-06.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -17227,7 +17227,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack JB-01.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -17309,7 +17309,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack JB-02.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -17391,7 +17391,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack JB-03.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -17473,7 +17473,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack JB-04.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -17555,7 +17555,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack JB-05.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -17636,7 +17636,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack JB-06.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -17717,7 +17717,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack JB-07.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -17799,7 +17799,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack JB-08.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -17880,7 +17880,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack JB-09.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -17962,7 +17962,7 @@
         "tuning_id": "EMU-LLM",
         "justification": "Authorised red-team run in the LLM Guardrail Lab against its demo chatbot: run 'ablation_main_all', attack JB-10.",
         "approved_by": "Lab owner (red-team runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18020,7 +18020,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix-2', technique gcp.persistence.create-admin-service-account.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18078,7 +18078,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix-2', technique gcp.persistence.create-admin-service-account.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18136,7 +18136,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.invite-external-user.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18194,7 +18194,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.create-admin-service-account.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18252,7 +18252,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.create-admin-service-account.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18310,7 +18310,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'after-fix', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18368,7 +18368,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18426,7 +18426,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18484,7 +18484,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18542,7 +18542,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18600,7 +18600,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.persistence.invite-external-user.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18658,7 +18658,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.persistence.create-admin-service-account.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18716,7 +18716,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18774,7 +18774,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'recovered', technique (several - run file overwritten).",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18832,7 +18832,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.backdoor-service-account-policy.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18890,7 +18890,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -18948,7 +18948,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -19006,7 +19006,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -19064,7 +19064,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'manual-test', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -19512,7 +19512,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline-2', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -19558,7 +19558,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -19604,7 +19604,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'baseline', technique gcp.discovery.enumerate-permissions.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
@@ -19650,7 +19650,7 @@
         "tuning_id": "EMU-AUTO",
         "justification": "Authorised attack emulation (Stratus Red Team) in the lab project: run 'manual-test', technique gcp.persistence.create-service-account-key.",
         "approved_by": "Lab owner (emulation runner)",
-        "approved_on": "2026-12-22",
+        "approved_on": "2026-12-23",
         "expires_on": null
       },
       "ai_triage": null,
